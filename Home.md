@@ -1,0 +1,1 @@
+The VCU Bioinformatics Cores utilizes several community developed pipelines from NextFlow and custom scripts. In this Wiki we thoroughly describe the protocols our core uses to process data from our research associates.
