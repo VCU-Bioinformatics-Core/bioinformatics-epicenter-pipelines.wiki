@@ -1,7 +1,7 @@
 [Home](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki)<br>
 
 **For Research Collaborators**<br>
-[Our Expectations](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Our-Expectations)<br>
+[Our Expectations & FAQs](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Our-Expectations)<br>
 [Our Standard Pipelines](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Pipelines)<br>
 [RNA-seq Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA‐seq-Overview)<br>
 [Peak Calling Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Overview)<br>
