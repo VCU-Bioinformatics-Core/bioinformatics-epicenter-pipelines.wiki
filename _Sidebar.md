@@ -9,7 +9,7 @@
 [scRNA-seq Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA‐seq-Overview)-->
 
 **For Bioinformaticians**<br>
-[Technical & nextflow Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Technical-Overview)<br>
+[Technical & nextflow Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Technical-&-nextflow-Overview)<br>
 [RNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA-seq-Step-by-Step-Guide)<br>
 <!--[Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide)<br>
 [scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq-Step-by-Step-Guide)-->
