@@ -9,8 +9,8 @@
 [Preparing a Samplesheet](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Samplesheet)<br>
 
 **For Bioinformaticians**<br>
-[Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA‐seq)<br>
-[nextflow Walkthrough](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA‐seq)<br>
-[RNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA‐seq)<br>
-[Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling)<br>
-[scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA‐seq)
+[Technical Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Technical-Overview)<br>
+[nextflow Walkthrough](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/nextflow-Walkthrough)<br>
+[RNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA-seq Step-by-Step Guide)<br>
+[Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak Calling Step-by-Step Guide)<br>
+[scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq Step-by-Step Guide)
