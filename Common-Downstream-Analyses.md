@@ -4,7 +4,7 @@ For **integer/count** based data we use [DESeq2](https://bioconductor.org/packag
 
 <img src="https://training.galaxyproject.org/training-material/topics/transcriptomics/images/rna-seq-viz-with-volcanoplot/volcanoplot.png" alt="volcano.png" width="40%">
 
-**Data requirements**: Samples with different class/treatment/condition where each class contains several samples for a successful analysis. It can be difficult to give you an exact number of samples, we recommend finding at least 10 samples from each class.
+*Data requirements*: Samples with different class/treatment/condition where each class contains several samples for a successful analysis. It can be difficult to give you an exact number of samples, we recommend finding at least 10 samples from each class.
 
 **Principal Component Analysis (PCA)**<br>
 
