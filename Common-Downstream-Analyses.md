@@ -8,7 +8,7 @@ For **integer/count** based data we use [DESeq2](https://bioconductor.org/packag
 
 **Principal Component Analysis (PCA)**<br>
 
-We are often asked to produce PCA plots. Include your class metadata is key to coloring PCA plots with the labels you are interested in. 
+We are often asked to produce PCA plots. Including your class metadata is key to coloring PCA plots with the labels you are interested in. 
 
 <img src="https://external-preview.redd.it/sS_GFhS_OsMz6x0euch2EmKFeGKHjF2vzWpxguw6U0s.jpg?auto=webp&s=d121e3bb7d19edaeef99db3a098242a4443fb9f3" alt="pca.jpg" width="40%">
 
