@@ -16,7 +16,7 @@ We are often asked to produce PCA plots. Including your class metadata is key to
 
 In some cases you data may require **batch correction** for which we utilize **BatchQC**. For integer/count based data we utilize XX whereas for decimal/continuous data we utilize YY. Below is an example of batch effects as show within ["Introduction to BatchQC"](https://www.bioconductor.org/packages/release/bioc/vignettes/BatchQC/inst/doc/BatchQC_Intro.html):
 
-<img src="https://github.com/user-attachments/assets/cae620ee-da16-4a31-b409-f4d640a65eef" width="40%">
+<img src="https://github.com/user-attachments/assets/cae620ee-da16-4a31-b409-f4d640a65eef" width="60%"><br>
 
 In this example we can see that samples are clustering based on batches rather than conditions, a clear sign of batch effects.
  
