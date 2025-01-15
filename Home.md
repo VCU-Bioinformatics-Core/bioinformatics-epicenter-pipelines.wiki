@@ -14,38 +14,17 @@ As users of the BSR, we want you to understand what we can deliver and the requi
 - [Specialized/Custom Work](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Custom-Work) - Explanation of specialized work that is currently outside of our automated pipelines/immediate expertise
 - [Common Downstream Analyses](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Common-Downstream-Analyses) - Description of common downstream analyses we perform following our automated pipeline analyses
 
-
-
-
 ## Synopsis of the "For Bioinformatics Pipelines" Section
 To generate consistent and quick results we have setup several community developed pipelines from [nextflow](https://www.nextflow.io/). In addition, we have implemented custom pipelines where required. This section includes step-by-step guides for all of these pipelines and contributes to the overall transparency of our code base. Briefly, the corresponding subsections include:
-- [The Bioinformatics Rundown](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/The-Bioinformatics-Rundown) - AAAA
-- [Technical & nextflow Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Technical-&-nextflow-Overview) - AAAA
-- [RNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA-seq-Step-by-Step-Guide) - AAAA
-- [Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide) - AAAA
-- [scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq-Step-by-Step-Guide) - AAAA
-- [Developing a New Core Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Developing-a-New-Core-Pipeline) - AAAA
+- [The Bioinformatics Rundown](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/The-Bioinformatics-Rundown) - Introduction of bioinformatics resources used by the BSR
+- [Technical & nextflow Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Technical-&-nextflow-Overview) - Description of nextflow and its use within the VCU servers
+- [RNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA-seq-Step-by-Step-Guide) - Detailed usage guide for RNA-seq data
+- [Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide) - Detailed usage guide for data that requires peak analysis (i.e. ChIP-seq, ATAC-seq, etc)
+- [scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq-Step-by-Step-Guide) - Detailed usage guide for scRNA-seq data
+- [Developing a New Core Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Developing-a-New-Core-Pipeline) - Explaining the process of introducing new pipeline into the BSR workflow
 
 ## Synopsis of the "For BSR Logistics" Section
 To generate consistent and quick results we have setup several community developed pipelines from [nextflow](https://www.nextflow.io/). In addition, we have implemented custom pipelines where required. This section includes step-by-step guides for all of these pipelines and contributes to the overall transparency of our code base. Briefly, the corresponding subsections include:
-- [Managing Projects and Time Tracking on JIRA](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Managing-Projects-and-Time-Tracking-on-JIRA) - AAAA
-- [Deciding Between Using Athena or Apollo](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Deciding-Between-Using-Athena-or-Apollo) - AAAA
-- [Understanding Key Storage Drives & Folders](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Understanding-Key-Storage-Drives-&-Folders) - AAAA
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!--
-To help with your understanding and manuscripts (methods section), we have written extensive documentation for our most frequently used pipelines. Note: this website is technical facing, for an "at a glance" understanding of the Bioinformatics Shared Resource or other resources please visit the link here: [Massey Website: About the Bioinformatics Shared Resource](https://www.masseycancercenter.org/research/shared-resource-cores/bioinformatics/)
-
-**Pipelines**: Currently we utilize standardized pipelines for [RNA-seq](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA%E2%80%90seq-Overview), [ChIP-seq](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Overview), [ATAC-seq](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Overview), and [scRNA-seq](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA%E2%80%90seq-Overview) that come from the [nf-core](https://nf-co.re/) team. By using these pipelines we hope to contribute to reproducibility of your studies. We also have custom pipelines for WGS that are documented here. If you find a pipeline of interest within the nf-core website we would be happy to have a consultation where we can discuss the feasibility of running this pipeline for your dataset(s).-->
+- [Managing Projects and Time Tracking on JIRA](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Managing-Projects-and-Time-Tracking-on-JIRA) - Rundown of using Jira for both internal and external projects with helpful tips & tricks for time tracking
+- [Deciding Between Using Athena or Apollo](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Deciding-Between-Using-Athena-or-Apollo) - Description of differences between Athena and Apollo and when to use one versus another
+- [Understanding Key Storage Drives & Folders](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Understanding-Key-Storage-Drives-&-Folders) - Layout of the different storage drive and folders for past and current BSR projects/results
