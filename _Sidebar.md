@@ -6,10 +6,10 @@
 [Understanding the BSR Workflow](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA‐seq-Overview)<br>
 [Preparing a Samplesheet](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Samplesheet)<br>
 [RNA-seq Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA‐seq-Overview)<br>
-[Specialized/Custom Work](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Custom-Work)<br>
-[Common Downstream Analyses](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Common-Downstream-Analyses)<br>
 [Peak Calling Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Overview)<br>
 [scRNA-seq Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA‐seq-Overview)
+[Specialized/Custom Work](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Custom-Work)<br>
+[Common Downstream Analyses](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Common-Downstream-Analyses)<br>
 
 **For Bioinformatics Pipelines**<br>
 ---
