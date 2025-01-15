@@ -19,15 +19,11 @@ In some cases you data may require **batch correction** for which we utilize **B
 <img src="https://github.com/user-attachments/assets/cae620ee-da16-4a31-b409-f4d640a65eef" width="60%"><br>
 
 In this example we can see that samples are clustering based on batches rather than conditions, a clear sign of batch effects.
- 
 
+**Pathway/Gene Set Enrichment Analyses**<br>
 
+<img src="https://github.com/user-attachments/assets/ac5d8776-a77e-4c7a-aee3-7be8753e6abd" alt="GO_Biological_Process_2023_bar_graph.png" width="40%">
 
-
-
-
-
-
-
-
-
+In addition to our pipeline we also provide results table where you can copy and paste your genes into your favorite gene set enrichment software. A few we recommend are:
+* Enrichr - https://maayanlab.cloud/Enrichr/enrich
+* GSEA & GenePattern - https://www.genepattern.org/#gsc.tab=0
