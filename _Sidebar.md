@@ -15,7 +15,7 @@
 
 **For Bioinformatics Pipelines**<br>
 ---
-[Welcome & Introduction](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Welcome-&-Introduction)<br>
+[The Bioinformatics Rundown](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/The-Bioinformatics-Rundown)<br>
 [Technical & nextflow Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Technical-&-nextflow-Overview)<br>
 [RNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA-seq-Step-by-Step-Guide)<br>
 [Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide)<br>
