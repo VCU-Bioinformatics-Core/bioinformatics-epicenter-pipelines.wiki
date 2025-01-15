@@ -3,8 +3,8 @@
 **For Research Collaborators**<br>
 ---
 [Our Expectations & FAQs](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Our-Expectations)<br>
-[Preparing a Samplesheet](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Samplesheet)<br>
 [Understanding the BSR Workflow](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA‐seq-Overview)<br>
+[Preparing a Samplesheet](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Samplesheet)<br>
 [RNA-seq Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA‐seq-Overview)<br>
 [Specialized/Custom Work](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Custom-Work)<br>
 [Common Downstream Analyses](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Common-Downstream-Analyses)<br>
