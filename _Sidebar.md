@@ -24,6 +24,6 @@
 
 **For BSR Logistics**<br>
 ---
-[Keeping a Time Tracker on JIRA](link)<br>
+[Managing Projects and Time Tracking on JIRA](link)<br>
 [Using Athena or Apollo](link)<br>
 [Understanding Key Storage Drives & Folders](link)<br><br>
