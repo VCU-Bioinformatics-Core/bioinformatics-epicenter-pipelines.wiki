@@ -11,7 +11,7 @@
 <!--[Peak Calling Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Overview)
 [scRNA-seq Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA‐seq-Overview)-->
 
-**For Bioinformaticians**<br>
+**For Bioinformatics Pipelines**<br>
 ---
 [Welcome & Introduction](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Welcome-&-Introduction)<br>
 [Technical & nextflow Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Technical-&-nextflow-Overview)<br>
@@ -19,6 +19,9 @@
 <!--[Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide)<br>
 [scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq-Step-by-Step-Guide)-->
 [Developing a New Core Pipeline](link)<br>
+
+**For BSR Logistics**<br>
+---
 [Keeping a Time Tracker on JIRA](link)<br>
 [Using Athena or Apollo](link)<br>
 [Understanding Key Storage Drives & Folders](link)<br>
