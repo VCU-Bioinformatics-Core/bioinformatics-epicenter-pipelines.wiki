@@ -25,5 +25,5 @@
 **For BSR Logistics**<br>
 ---
 [Managing Projects and Time Tracking on JIRA](link)<br>
-[Using Athena or Apollo](link)<br>
+[Deciding Between Using Athena or Apollo](link)<br>
 [Understanding Key Storage Drives & Folders](link)<br><br>
