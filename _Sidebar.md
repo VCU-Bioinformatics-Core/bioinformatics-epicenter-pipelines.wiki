@@ -1,4 +1,5 @@
 [Home](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki)<br>
+[Welcome & Introduction](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Welcome-&-Introduction)
 
 **For Research Collaborators**<br>
 [Our Expectations & FAQs](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Our-Expectations)<br>
