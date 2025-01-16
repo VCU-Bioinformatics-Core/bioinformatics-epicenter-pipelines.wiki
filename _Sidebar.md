@@ -10,7 +10,7 @@
 [Overview of the Peak Calling Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-Peak-Calling-Pipeline)<br>
 [Overview of the scRNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-scRNA%E2%80%90seq-Pipeline)<br>
 [Common Downstream Analyses](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Common-Downstream-Analyses)<br>
-[Specialized/Custom Work](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Custom-Work)<br>
+[Specialized/Custom Work](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Specialized-Custom-Work)<br>
 
 **For Bioinformatics Pipelines**<br>
 ---
