@@ -1,4 +1,7 @@
-**Differential Analysis**<br>
+# Common Downstream Analyses
+
+
+## Differential Analysis
 
 For **integer/count** based data we use [DESeq2](https://bioconductor.org/packages/release/bioc/html/DESeq2.html) and for **decimals/continuous** data we use [limma](https://bioconductor.org/packages/release/bioc/html/limma.html). The main deliverables we offer is a table of results with **adjusted P-values** using **Benjamini-Hochberg**. For lipidomics datasets we recommend the **sequential goodness of fit (SGoF)** P-Value correction. For these types of analyses you can expect a volcano plot (check below) of your results plus an excel file for your own review.
 
@@ -6,13 +9,13 @@ For **integer/count** based data we use [DESeq2](https://bioconductor.org/packag
 
 *Data requirements*: Samples with different class/treatment/condition where each class contains several samples for a successful analysis. It can be difficult to give you an exact number of samples, we recommend finding at least 10 samples from each class.
 
-**Principal Component Analysis (PCA)**<br>
+## Principal Component Analysis (PCA)
 
 We are often asked to produce PCA plots. Including your class metadata is key to coloring PCA plots with the labels you are interested in. 
 
 <img src="https://external-preview.redd.it/sS_GFhS_OsMz6x0euch2EmKFeGKHjF2vzWpxguw6U0s.jpg?auto=webp&s=d121e3bb7d19edaeef99db3a098242a4443fb9f3" alt="pca.jpg" width="40%">
 
-**Batch Corrections**
+## Batch Corrections
 
 In some cases you data may require **batch correction** for which we utilize **BatchQC**. For integer/count based data we utilize XX whereas for decimal/continuous data we utilize YY. Below is an example of batch effects as show within ["Introduction to BatchQC"](https://www.bioconductor.org/packages/release/bioc/vignettes/BatchQC/inst/doc/BatchQC_Intro.html):
 
@@ -20,7 +23,7 @@ In some cases you data may require **batch correction** for which we utilize **B
 
 In this example we can see that samples are clustering based on batches rather than conditions, a clear sign of batch effects.
 
-**Pathway/Gene Set Enrichment Analyses**<br>
+## Pathway/Gene Set Enrichment Analyses
 
 <img src="https://github.com/user-attachments/assets/ac5d8776-a77e-4c7a-aee3-7be8753e6abd" alt="GO_Biological_Process_2023_bar_graph.png" width="40%">
 
