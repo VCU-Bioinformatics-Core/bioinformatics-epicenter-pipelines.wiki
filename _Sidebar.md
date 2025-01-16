@@ -12,12 +12,13 @@
 <!--[Overview of the Peak Calling Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-Peak-Calling-Pipeline)-->
 <!--[Overview of the scRNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-scRNA%E2%80%90seq-Pipeline)-->
 
-**For Bioinformatics Pipelines**<br>
+**For Bioinformatics Pipelines & Publication Level Code**<br>
 ---
 [The Bioinformatics Rundown](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/The-Bioinformatics-Rundown)<br>
 [Technical & nextflow Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Technical-&-nextflow-Overview)<br>
 [RNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA-seq-Step-by-Step-Guide)<br>
 [Developing a New Core Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Developing-a-New-Core-Pipeline)<br>
+[Pushing Custom Code For Publications](link)
 <!--[Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide)<br>-->
 <!--[scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq-Step-by-Step-Guide)<br>-->
 
