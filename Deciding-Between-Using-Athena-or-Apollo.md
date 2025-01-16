@@ -8,6 +8,6 @@ The Athena and Apollo servers have important differences that influence when and
 | Standard Recommendation | Analyze any data | Analyze only human |
 | Computational Resources | More | Less |
 
-For a comprehensive breakdown please visit [Link](link)
+For a comprehensive breakdown please visit [link](link)
 
 
