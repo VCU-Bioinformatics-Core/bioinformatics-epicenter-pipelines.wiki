@@ -5,7 +5,7 @@
 **For Research Collaborators**<br>
 ---
 [Collaborating with Us](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Collaborating-with-Us)<br>
-[Preparing a Samplesheet](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Samplesheet)<br>
+[Preparing a Samplesheet](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Preparing-a-Samplesheet)<br>
 [Overview of the RNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-RNA%E2%80%90seq-Pipeline)<br>
 [Overview of the Peak Calling Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-Peak-Calling-Pipeline)<br>
 [Overview of the scRNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-scRNA%E2%80%90seq-Pipeline)<br>
