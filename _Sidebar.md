@@ -30,4 +30,4 @@
 **For BSR Planning**<br>
 ---
 [Ongoing Developments](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Ongoing-Developments)<br>
-[Future Developments](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Future-Developments)<br>
+[Future Developments](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Future-Developments)<br><br>
