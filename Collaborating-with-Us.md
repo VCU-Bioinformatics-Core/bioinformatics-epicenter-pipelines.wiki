@@ -1,7 +1,7 @@
 # Collaborating with Us
 
 ## Pipelines
-Currently we utilize standardized pipelines for [RNA-seq](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA%E2%80%90seq-Overview) that come from the [nf-core](https://nf-co.re/) team. By using these pipelines we hope to contribute to the reproducibility of your analyses (and your studies). If you find a pipeline of interest within the nf-core website (or some other location) we would be happy to have a consultation where we can discuss the feasibility of running this pipeline for your dataset(s).
+Currently we utilize standardized pipelines for [RNA-seq](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA%E2%80%90seq-Overview) that come from the [nf-core](https://nf-co.re/) team. By using these pipelines we hope to contribute to the reproducibility of your analyses (and your studies). If you find a pipeline of interest within the nf-core website (or some other location) we would be happy to have a consultation where we can discuss the feasibility of running this pipeline for your datasets.
 
 <!-- 
 [ChIP-seq](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Overview),
