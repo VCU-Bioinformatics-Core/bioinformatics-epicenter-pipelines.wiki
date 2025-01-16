@@ -26,3 +26,8 @@
 [Managing Projects and Time Tracking on Jira](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Managing-Projects-and-Time-Tracking-on-Jira)<br>
 [Deciding Between Using Athena or Apollo](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Deciding-Between-Using-Athena-or-Apollo)<br>
 [Understanding Key Storage Drives & Folders](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Understanding-Key-Storage-Drives-&-Folders)<br><br>
+
+**for BSR Planning**<br>
+---
+[Ongoing Developments](Ongoing Developments)
+[Future Developments](Future Developments)
