@@ -1,4 +1,4 @@
-# Samplesheet
+# Preparing a Samplesheet
 In order to quickly and correctly analyze your data we ask you to provide us with samplesheets with clear descriptions of each sample and it's connection to its metadata. The samplesheet should be an excel file with the following columns:
 
 | sample name | sample alias |
