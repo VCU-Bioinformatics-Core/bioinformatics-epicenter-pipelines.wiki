@@ -37,7 +37,7 @@ Jira has many functions, sometimes too many. To make it easier for you to input 
 
 11) When complete you'll have this gadget setup:
 
-![image](https://github.com/user-attachments/assets/c4a54a85-7d24-40fb-875a-b8e762d0a785)
+![image](https://github.com/user-attachments/assets/cf2a5805-9344-434e-b4f7-a87874beffba)
 
 12) From here, you have the option of adding your hours by clicking on a cell and adding your hours one by one
 
