@@ -2,10 +2,6 @@
 
 In order to show the productivity of our core we track our projects, grants, and time on Jira. Below you will find some instructions on how and when to use Jira. Note, all projects that you can attribute to your work as a BSR affiliate should be submitted to Jira. This include internal projects that are necessary for the function of our core.
 
-## Tickets Submitted by a PI
-
-## Submitting a Ticket for Projects Not Submitted 
-
 ## Setting Up an Easy Time Tracking Interface
 Jira has many functions, sometimes too many. To make it easier for you to input your time we recommend setting up a simple dashboard containing the "Appfire Time Entry Gadget". Please following the following instructions to set this up.
 
@@ -20,6 +16,10 @@ Jira has many functions, sometimes too many. To make it easier for you to input 
 
 5) You should now see this page:
 <img src="https://github.com/user-attachments/assets/408c7c33-0759-4ad8-a133-ce31d692cd2e" width="80%">
+
+## Handling Tickets Submitted by a PI/User
+
+## Submitting a Ticket for Projects Not Submitted 
 
 
 
