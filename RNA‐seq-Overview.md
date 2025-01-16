@@ -19,7 +19,7 @@ Given the constant change of bioinformatics resources we also permit researchers
 ## First Pass Deliverables
 * Estimated processing turnaround times: 1 day for approximately 50 samples (each containing approximately XX million reads)
 * Table with gene expression counts
-* QC report for summarizing all samples together
+* QC report summarizing all samples together
 * Differential expression results (based on submitted meta/clinical data)
 
 ## Post Hoc Deliverables
