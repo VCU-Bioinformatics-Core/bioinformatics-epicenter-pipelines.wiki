@@ -41,7 +41,7 @@ Jira has many functions, sometimes too many. To make it easier for you to input 
 
 12) From here, you have the option of adding your hours by clicking on a cell and adding your hours one by one
 
-13) Alternatively, the bulk buttons also provide some additional options.
+13) Alternatively, the bulk buttons also provide some additional options
 
 ## Handling Tickets Submitted by a PI/User
 Researchers can submit tickets via...
