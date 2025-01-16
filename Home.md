@@ -20,6 +20,7 @@ To generate consistent and quick results we have setup several community develop
 - [Technical & nextflow Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Technical-&-nextflow-Overview) - Description of nextflow and its use within the VCU servers
 - [RNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA-seq-Step-by-Step-Guide) - Detailed usage guide for RNA-seq data
 - [Developing a New Core Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Developing-a-New-Core-Pipeline) - Explaining the process of introducing new pipeline into the BSR workflow
+- [Pushing Custom Code For Publications](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Pushing-Custom-Code-for-Publications) - Explaining how to upload publication ready code
 <!--- [Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide) - Detailed usage guide for data that requires peak analysis (i.e. ChIP-seq, ATAC-seq, etc)-->
 <!--- [scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq-Step-by-Step-Guide) - Detailed usage guide for scRNA-seq data-->
 
