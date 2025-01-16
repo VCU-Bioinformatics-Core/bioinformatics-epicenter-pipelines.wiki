@@ -1,3 +1,5 @@
+# The Bioinformatics Rundown
+
 ## Intro
 If you have recently joined the Bioinformatics core or you need a refresher you have come to the right place. Here at the core our goal is to help researchers with their data analysis needs and, includes some limited writing as well. It is important to know the expectations we have for ourselves and we have for our clients. 
 
