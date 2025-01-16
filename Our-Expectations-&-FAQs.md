@@ -1,4 +1,4 @@
-# Our Expectations
+# Our Expectations & FAQs
 
 ## Expectations 
 All projects are built differently therefore we expect clear project descriptions and communication from our collaborators. Processing of your data through our highly automated pipeline can ensure a speedy turnover but not speedy results. What do I mean by this? One important goal of our core is evaluate the quality of your data. If there are quality issues or issues requiring troubleshooting we ask that you please give us time and patience to resolve these issues when they come up. Here at the Bioinformatics Shared Resource we want to see you and your lab succeed, with reliable and reproducible science. Given the nature of this work, we ask you to please submit your tickets many weeks before your expected deadlines.
