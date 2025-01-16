@@ -11,6 +11,7 @@ We also have custom pipelines for WGS that are documented here
 -->
 
 ## Understanding the BSR Workflow
+In order to analyze your data we follow the following workflow:
 1) Ticket or verbal request is made to our core
 2) Samplesheets are requested for your data
 3) Pipelines are ran and our "First Pass Deliverables" are generated (turnaround time are fast)
