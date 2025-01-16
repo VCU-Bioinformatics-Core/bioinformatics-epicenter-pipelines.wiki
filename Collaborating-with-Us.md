@@ -9,6 +9,7 @@ Data organization is essential for data analysis and we ask you to provide a sam
 ## Understanding the BSR Workflow
 
 ## Frequently Asked Questions
+* _Are you the same Bioinformatics core as found on the Massey website?_ Yes, for convenience the link is here: [Massey Website: About the Bioinformatics Shared Resource](https://www.masseycancercenter.org/research/shared-resource-cores/bioinformatics/)
 * _What can slow down my analyses?_ No samplesheet, insufficient background communication, etc
 * _What about projects that might require a custom pipeline?_ If your data type does not have a pipeline then creating one can be a months long process, plan accordingly. 
 * _Can you run a `nf-core` pipeline you currently do not support?_ The `nf-core` team has set up a powerful system to utilize their pipelines out of the box. There is still some legwork we have to do but we would be happy to discuss the feasibility of introducing a new `nf-core` pipeline.
