@@ -6,7 +6,7 @@ This documentation is intended for both researchers and bioinformaticians and co
 ## Synopsis of the "For Research Collaborators" Section
 As users of the BSR, we want you to understand what we can deliver and the requirements/expectations we have in order to generate speedy and accurate results. In order to understand these requirements we have the following subsections:
 - [Collaborating with Us](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Collaborating-with-Us) - Description of our expectations, our BSR workflow, and frequently asked questions
-- [Preparing a Samplesheet](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Samplesheet) - Instructions for the generation of a samplesheet (where applicable)
+- [Preparing a Samplesheet](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Preparing-a-Samplesheet) - Instructions for the generation of a samplesheet (where applicable)
 - [Overview of the RNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA‐seq-Overview) - High-level overview of our RNA-seq pipeline with a manuscript ready paragraph
 - [Common Downstream Analyses](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Common-Downstream-Analyses) - Description of common downstream analyses we perform following our automated pipeline analyses
 - [Specialized/Custom Work](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Specialized-Custom-Work) - Explanation of specialized work that is currently outside of our automated pipelines/immediate expertise
