@@ -27,8 +27,8 @@ Create a top level nextflow directory for your project with a unique name to exe
 
 Each nextflow project directory must contain at a minimum the following elements before executing. 
  - **raw_data/** - a subdirectory with symlinks to all original raw fastq files that will be processed
- - **Nextflow.config** - a configuration file for nextflow (For details check out the [Create a config file](#create-a-config-file) section)
- - **samplesheet.csv** - a sample sheet listing all the samples and their corresponding fastq files (For details check out the *Create a sample sheet* section)
+ - **Nextflow.config** - a configuration file for nextflow (For details check out the [Create a config file](#2-create-a-config-file) section)
+ - **samplesheet.csv** - a sample sheet listing all the samples and their corresponding fastq files (For details check out the [Create a sample sheet](#3-create-a-sample-sheet) section)
 
 ## Preparing and Running nextflow
 ### 1) Make raw data available in the nextflow project directory. 
