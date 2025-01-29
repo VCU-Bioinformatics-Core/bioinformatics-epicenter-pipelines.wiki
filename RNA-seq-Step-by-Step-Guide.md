@@ -23,7 +23,7 @@ module load singularity/4.0.1
 <!--module load nextflow/24.10.2.5932 # (when installed on Apollo)-->
 
 ## Directory Setup
-Create a top level nextflow directory for your project with a unique name to execute the nextFlow pipeline and store all the input and output files. nextflow will generate the working directory and output directory in the top level project directory.
+Create a top level nextflow directory for your project with a unique name to execute the nextflow pipeline and store all the input and output files. nextflow will generate the working directory and output directory in the top level project directory.
 
 Each nextflow project directory must contain at a minimum the following elements before executing. 
  - **raw_data/** - a subdirectory with symlinks to all original raw fastq files that will be processed
