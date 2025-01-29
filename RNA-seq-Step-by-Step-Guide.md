@@ -2,10 +2,10 @@
 
 ## Introduction
 This document provides a standardized procedure for setting up and running the `nf-core/rnaseq` on the `apollo.hprc.vcu.edu server`. We have broken up this guide into the following sections:
- - [Environment Setup](#environment-setup)
- - [Directory Setup](#directory-setup)
- - [Preparing and Running nextflow](#preparing-and-running-nextflow)
- - [Recommended Parameters for special cases](#recommended-parameters-for-special-cases)
+ - [Preparing Your Environment](#preparing-your-environment)
+ - [Preparing Your Data](#preparing-your-data)
+ - [Running the Pipeline](#running-the-pipeline)
+ - [Important Notes & FAQs](#important-notes--faqs)
 
 ### Pipeline Source & Version
 `nf-core/rnaseq` ([Version 3.17.0](https://nf-co.re/rnaseq/3.17.0/))<br>
@@ -36,9 +36,7 @@ We will cover these requirements much more in the next steps.
 
 #### Step 1) Make raw data available in the nextflow project directory. 
 
-To improve data processing and simplify paths within our sample sheets we symlink our fastq data to the `./raw_data/` directory.
-
-> Important: using symlinks avoids duplicating files and conserves storage.
+To improve data processing and simplify paths within our sample sheets we symlink our fastq data to the `./raw_data/` directory. *Important: using symlinks avoids duplicating files and conserves storage.*
 
 Here are a few commands you might find helpful during this step:
 
@@ -78,8 +76,7 @@ To properly run this pipeline as implemented for our server, we require a sample
   - **fastq_1** - Full path to the forward read. File has to be gzipped and have the extension `.fastq.gz` or `.fq.gz`
   - **fastq_2** - Full path to the reverse read. File has to be gzipped and have the extension `.fastq.gz` or `.fq.gz`. Note: This column is left blank for single-end data
   - **strandedness** - Sample strand-specificity. Must be one of `unstranded`, `forward`, `reverse` or `auto`. If strandedness is set to auto, the pipeline will sub-sample the input FastQ files to 1 million reads, use Salmon Quant to automatically infer the strandedness, and propagate this information through the rest of the pipeline (see [link](https://nf-co.re/rnaseq/3.17.0/docs/usage/#strandedness-prediction) for more details).
-
- > Attention: It is recommended that you obtain all of this information from the PI before beginning the analysis
+  - **Attention: It is recommended that you obtain all of this information from the PI before beginning the analysis**
 
 **Paired-End Example**
 ```
@@ -101,7 +98,7 @@ TREATMENT_REP3,./raw_data/AEG588A6_S6_L003_R1_001.fastq.gz,,reverse
 
 If you have a lot of samples, you may consider using bash scripting to automatically generate your sample sheet.  Below is some example code that you can modify to work with your data and directory structure.
 
-Example of a for loop to generate the sample sheet from the ./raw_data/ symlinks is found below where SUFFIX_FWD is the suffix for the forward  read (i.e. _R1.fastq.gz) and SUFFIX_REV is the suffix for the reverse read (i.e. _R2.fastq.gz)
+Example of a for loop to generate the sample sheet from the `./raw_data/` symlinks is found below where `SUFFIX_FWD` is the suffix for the forward  read (i.e. _R1.fastq.gz) and `SUFFIX_REV` is the suffix for the reverse read (i.e. _R2.fastq.gz)
 
 **Paired-End Data Example of for loop**
 ```
