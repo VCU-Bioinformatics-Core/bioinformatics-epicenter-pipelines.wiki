@@ -18,6 +18,7 @@ This document provides a standardized procedure for setting up and running the `
 
 ### Pipeline Source & Version
 `nf-core/rnaseq` ([Version 3.17.0](https://nf-co.re/rnaseq/3.17.0/))<br>
+`Corresponding Repo` [link](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq)
 
 ## Preparing Your Environment
 - Install `nextflow v24.10.2.5932` (or later) (temporary step, see Note 2): 
