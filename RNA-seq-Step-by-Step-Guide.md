@@ -2,7 +2,13 @@
 
 
 ## Objective
-This document provides a standardized procedure for setting up and running the `Nextflow nf-core RNASeq pipeline`, including directory setup, creating sample sheets and execution on apollo.hprc.vcu.edu.
+This document provides a standardized procedure for setting up and running the `Nextflow nf-core RNASeq pipeline` on the apollo.hprc.vcu.edu server. We have broken up this guide into the following sections:
+ - [Environment Setup](#environment-setup)
+ - [Directory Setup](#directory-setup)
+ - [Preparing and Running Nextflow](#preparing-and-running-nextflow)
+ - [Recommended Parameters for special cases](#recommended-parameters-for-special-cases)
+
+including directory setup, creating sample sheets and execution .
 
 ## Environment Setup
 - Temporary Step: Install **NextFlow v24.10.2.5932 or later** in your home directory. Once the HPRC installs on the cluster this will not be necessary.
@@ -160,7 +166,7 @@ Genomes that have already been compiled:
   - /lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index
   - Requires the use of the `--gencode` flag as this uses a gencode GTF file.
 
-## Recommended Parameters for special cases:
+## Recommended Parameters for special cases
 
 NOTE: Please make sure to add proper reference paths specific to the organism. You can put the above commands in bash script, create a bash run_script for nextflow. If you would like to rerun it for whatever reason, it has the ability to pick up where it stopped as ‘-resume’ command is included. 
 
