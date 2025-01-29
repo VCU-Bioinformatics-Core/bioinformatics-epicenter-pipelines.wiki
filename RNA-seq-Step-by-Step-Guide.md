@@ -12,6 +12,7 @@ This document provides a standardized procedure for setting up and running the `
  - [Running the Pipeline](#running-the-pipeline)
    - [Step 1) Start a tmux session](#step-1-start-a-tmux-session)
    - [Step 2) Compile a reference genome](#step-2-compile-a-reference-genome)
+   - [Step 3) Run the pipeline](#step-3-run-the-pipeline)
 
  - [Important Notes & FAQs](#important-notes--faqs)
 
@@ -156,25 +157,17 @@ Helpful Tip: by default tmux does not allow you to scroll back up the screen. Us
 tmux
 ```
 
-**Start a SLURM interactive session (optional)**
+*Start a SLURM interactive session (optional)*
 ```
 srun --cpus-per-task 8 --mem 32G --pty bash
 ```
 
 #### Step 2) Compile a reference genome
 
-**From scratch**
 ```
 GTF_FILE=/path/to/gtf
 GEN_FA=/path/to/FASTA/genome
 nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --fasta $GEN_FA --save_reference -profile singularity
-```
-
-**From a Pre-built genome index**
-```
-GTF_FILE=/path/to/gtf
-GEN_INDEX=/path/to/prebuilt/index/
-nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star-index $GEN_INDEX -profile singularity
 ```
 
 Genomes that have already been compiled:
@@ -182,6 +175,13 @@ Genomes that have already been compiled:
  - Mouse (GRCm39)
    - Stored at: `/lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index`
    - Requires the use of the `--gencode` flag as this uses a gencode GTF file
+
+#### Step 3) Run the pipeline
+```
+GTF_FILE=/path/to/gtf
+GEN_INDEX=/path/to/prebuilt/index/
+nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star-index $GEN_INDEX -profile singularity
+```
 
 ## Important Notes & FAQs
  - Attention: Please make sure to set reference paths to your specific organism
