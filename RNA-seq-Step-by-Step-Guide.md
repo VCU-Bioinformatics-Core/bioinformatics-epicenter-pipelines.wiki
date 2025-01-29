@@ -1,2 +1,167 @@
 # RNA-seq Step by Step Guide
-Lorem ipsum odor amet, consectetuer adipiscing elit. Penatibus fames suspendisse dapibus vel lacinia hac ullamcorper aliquet amet? Ultricies ac et montes duis velit metus sapien. Turpis neque netus aptent sociosqu facilisi. Lobortis laoreet curae maecenas libero tristique justo ridiculus integer. Placerat habitant a finibus commodo nostra.
+
+
+## Objective
+This document provides a standardized procedure for setting up and running the `Nextflow nf-core RNASeq pipeline`, including directory setup, creating sample sheets and execution on apollo.hprc.vcu.edu.
+
+## Environment Setup
+- Temporary Step: Install **NextFlow v24.10.2.5932 or later** in your home directory. Once the HPRC installs on the cluster this will not be necessary.
+- Basic requirements for Nextflow are listed [here](https://www.nextflow.io/docs/latest/install.html#requirements). Nextflow requires Bash 3.2 (or later) and Java 17 (or later, up to 23).
+- For use on apollo, load the following modules: 
+```
+singularity/4.0.1
+nextflow/24.10.2.5932 (when installed on Apollo)
+java/17.0.2
+```
+
+## Directory Setup
+Create a top level nextflow directory for your project with a unique name to execute the NextFlow pipeline and store all the input and output files. Nextflow will generate the working directory and output directory in the top level project directory.
+
+Each Nextflow project directory must contain at a minimum the following elements before executing. 
+ - **raw_data/ subdirectory** - This subdirectory should contain symlinks to all original raw fastq files that will be included in the analysis.
+ - **Nextflow.config file** - Obtain config file from github. See below for more details
+ - **samplesheet.csv** - A Sample sheet is project specific. Example sample sheet is on github and screenshots are below.
+
+## Preparing and Running Nextflow
+### 1) Make raw data available in the Nextflow project directory. 
+
+To keep the paths in the sample sheet from getting very long and unruly, symlinks to the raw data files you want to include in an analysis must be created in the Nextflow project directory.
+
+> Important: using symlinks avoids duplicating files and conserves storage. 
+
+**Create symlinks for raw data files with the following command:**
+```
+ln -sf /path/to/file ./raw_data/
+```
+
+**Creating symlinks from a nested raw data directory structure.**<br>
+
+If raw data files are in a nested directory structure, create a single level directory of symlinks in the `./raw_data/` subdirectory. 
+
+**Example code for finding fastq.gz files in nested directory structure and creating symlinks:**
+```
+find /path/to/source/ -type f (-mindepth n) -exec ln -s -- {} ./raw_data/ \;
+```
+
+### 2) Create a config file
+The config file informs nextflow to implement singularity containers, mount the input directory to singularity, and execute everything through the Slurm job controller. By default the outputs will be under the directory specified by nextflow, so at this point everything is automatically organized by nextflow. If you have trouble with singularity containers at any point, try specifying the input directory with ‘--bind’ or ‘-B’ flag. More information [here](https://docs.sylabs.io/guides/3.0/user-guide/bind_paths_and_mounts.html).
+
+Create a new file named `nextflow.config` in the top-level project directory that has the following content:
+
+```
+singularity.enabled = true
+singularity.autoMounts = true
+process.executor = 'slurm'
+```
+
+### 3) Create a sample sheet
+
+A sample sheet is required to run this nextflow pipeline. For the purposes of our staff, the sample sheet will always be titled samplesheet.csv. A sample sheet example and requirements can currently be found [here](https://nf-co.re/rnaseq/3.17.0/docs/usage/#full-samplesheet).  We have listed the current minimum requirements below.
+
+**Minimum Requirements**
+- The first four columns must match the following defined columns. *It is recommended that you obtain all of this information from the Principal Investigator (PI) before beginning analysis.*
+- **sample** - Unique sample identifier. Rows with the same sample identifier are considered technical replicates and merged automatically.
+- **fastq_1** = Full path to the forward read. File has to be gzipped and have the extension “.fastq.gz” or “.fq.gz”.
+- **fastq_2** - Full path to the reverse read. This column is left blank if single-end data. File has to be gzipped and have the extension “.fastq.gz” or “.fq.gz”.
+- **strandedness** - Sample strand-specificity. Must be one of unstranded, forward, reverse or auto. (If you set the strandedness value to [auto](https://nf-co.re/rnaseq/3.17.0/docs/usage/#strandedness-prediction), the pipeline will sub-sample the input FastQ files to 1 million reads, use Salmon Quant to automatically infer the strandedness, and then propagate this information through the rest of the pipeline.)
+- Must be a comma separate file (.csv)
+- Title the samplesheet.csv 
+
+**Paired-End Data Example of Sample Sheet**
+```
+sample,fastq_1,fastq_2,strandedness
+CONTROL_REP1,./raw_data/AEG588A1_S1_L002_R1_001.fastq.gz,./raw_data/AEG588A1_S1_L002_R2_001.fastq.gz,forward
+CONTROL_REP2,./raw_data/AEG588A2_S2_L002_R1_001.fastq.gz,./raw_data/AEG588A2_S2_L002_R2_001.fastq.gz,forward
+CONTROL_REP3,./raw_data/AEG588A3_S3_L002_R1_001.fastq.gz,./raw_data/AEG588A3_S3_L002_R2_001.fastq.gz,forward
+```
+
+**Single-End Data Example of Sample Sheet**
+```
+sample,fastq_1,fastq_2,strandedness
+TREATMENT_REP1,./raw_data/AEG588A4_S4_L003_R1_001.fastq.gz,,reverse
+TREATMENT_REP2,./raw_data/AEG588A5_S5_L003_R1_001.fastq.gz,,reverse
+TREATMENT_REP3,./raw_data/AEG588A6_S6_L003_R1_001.fastq.gz,,reverse
+```
+
+**Automated Sample Sheet Generation**
+
+If you have a lot of samples, you may consider using bash scripting to automatically generate your sample sheet.  Below is some example code that you can modify to work with your data and directory structure.
+
+Example of a for loop to generate the sample sheet from the ./raw_data/ symlinks is found below where SUFFIX_FWD is the suffix for the forward  read (i.e. _R1.fastq.gz) and SUFFIX_REV is the suffix for the reverse read (i.e. _R2.fastq.gz)
+
+**Paired-End Data Example of for loop**
+```
+SUFFIX_FWD=_R1.fastq.gz
+SUFFIX_REV=_R2.fastq.gz
+echo "sample,fastq_1,fastq_2,strandedness" > samplesheet.csv
+for file in ./raw_data/*${SUFFIX_FWD}; do
+    # Extract the sample name by removing ${SUFFIX_FWD}' from the file name
+    sample_name=$(basename "$file" ${SUFFIX_FWD})
+    # Define the Read 1 and Read 2 file paths
+    read1_file="$PWD/raw_data/${sample_name}${SUFFIX_FWD}"
+    read2_file="$PWD/raw_data/${sample_name}${SUFFIX_REV}"
+    # Append the sample info to the sheet with strandedness set to "auto"
+    echo "${sample_name},${read1_file},${read2_file},auto" >> samplesheet.csv
+done
+```
+
+**Single-End Data Example of for loop**
+```
+SUFFIX_FWD=_R1.fastq.gz
+echo "sample,fastq_1,fastq_2,strandedness" > samplesheet.csv
+for file in ./raw_data/*${SUFFIX_FWD}; do
+    # Extract the sample name by removing ${SUFFIX_FWD}' from the file name
+    sample_name=$(basename "$file" ${SUFFIX_FWD})
+    # Define the Read 1 and Read 2 file paths
+    read1_file="$PWD/raw_data/${sample_name}${SUFFIX_FWD}"
+    # Append the sample info to the sheet with strandedness set to "auto"
+    echo "${sample_name},${read1_file},,auto" >> samplesheet.csv
+done
+```
+	
+### 4) Pipeline Execution
+
+Submit as bash script or run a tmux session. Recommend using tmux if debugging.
+TMUX session.
+Helpful Tip:  Tmux by default does not allow you to scroll back up the screen.  Type to following to allow scrolling within the tmux window: Ctrl-b, then type :set -g mouse on
+Get a tmux session (preferred not necessary)
+
+```
+tmux
+```
+
+Get a node inside the tmux session (not necessary)
+
+```
+srun --cpus-per-task 8 --mem 32G --pty bash
+```
+
+A basic RNA-seq workflow minimum requirements are the following. Please reference the parameters [here](https://nf-co.re/rnaseq/3.17.0/parameters/) for customizing the pipeline.
+
+Compiling reference genome index from scratch
+```
+GTF_FILE=/path/to/gtf
+GEN_FA=/path/to/FASTA/genome
+nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --fasta $GEN_FA --save_reference -profile singularity
+```
+
+Pre- built genome index
+```
+GTF_FILE=/path/to/gtf
+GEN_INDEX=/path/to/prebuilt/index/
+nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star-index $GEN_INDEX -profile singularity
+```
+
+
+
+Genomes that have already been compiled:
+ - Human (pending)
+ - Mouse (GRCm39)
+  - /lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index
+  - Requires the use of the `--gencode` flag as this uses a gencode GTF file.
+
+## Recommended Parameters for special cases:
+
+NOTE: Please make sure to add proper reference paths specific to the organism. You can put the above commands in bash script, create a bash run_script for nextflow. If you would like to rerun it for whatever reason, it has the ability to pick up where it stopped as ‘-resume’ command is included. 
+
+<!--## Troubleshooting:-->
