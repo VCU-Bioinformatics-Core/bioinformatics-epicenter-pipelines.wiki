@@ -3,8 +3,16 @@
 ## Introduction
 This document provides a standardized procedure for setting up and running the `nf-core/rnaseq` on the `apollo.hprc.vcu.edu server`. We have broken up this guide into the following sections:
  - [Preparing Your Environment](#preparing-your-environment)
+
  - [Preparing Your Data](#preparing-your-data)
+   - [Step 1) Make raw data available...](#step-1-make-raw-data-available-in-the-nextflow-project-directory)
+   - [Step 2) Create a config file](#step-2-create-a-config-file)
+   - [Step 3) Create a sample sheet](#step-3-create-a-sample-sheet)
+
  - [Running the Pipeline](#running-the-pipeline)
+   - [Step 1) Start a tmux session](#step-1-start-a-tmux-session)
+   - [Step 2) Compile a reference genome](#step-2-compile-a-reference-genome)
+
  - [Important Notes & FAQs](#important-notes--faqs)
 
 ### Pipeline Source & Version
@@ -34,7 +42,7 @@ Each nextflow project directory must contain the following elements before execu
 
 We will cover these requirements much more in the next steps.
 
-#### Step 1) Make raw data available in the nextflow project directory. 
+#### Step 1) Make raw data available in the nextflow project directory
 
 To improve data processing and simplify paths within our sample sheets we symlink our fastq data to the `./raw_data/` directory. *Important: using symlinks avoids duplicating files and conserves storage.*
 
