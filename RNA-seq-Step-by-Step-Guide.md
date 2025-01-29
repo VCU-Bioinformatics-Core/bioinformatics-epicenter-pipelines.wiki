@@ -33,22 +33,24 @@ Each nextflow project directory must contain at a minimum the following elements
 ## Preparing and Running nextflow
 ### 1) Make raw data available in the nextflow project directory. 
 
-To keep the paths in the sample sheet from getting very long and unruly, symlinks to the raw data files you want to include in an analysis must be created in the nextflow project directory.
+To improve data processing and simplify paths within our sample sheets we symlink our fastq data to the `./raw_data/` directory.
 
-> Important: using symlinks avoids duplicating files and conserves storage. 
+> Important: using symlinks avoids duplicating files and conserves storage.
 
-**Create symlinks for raw data files with the following command:**
+Here are a few commands you might find helpful during this step:
+
 ```
+# Create a symlink for a single file
 ln -sf /path/to/file ./raw_data/
-```
 
-**Creating symlinks from a nested raw data directory structure.**<br>
+# Create symlinks from an entire directory (note: directory must not be nested)
+cp -s /path/to/dir/* ./raw_data/
 
-If raw data files are in a nested directory structure, create a single level directory of symlinks in the `./raw_data/` subdirectory. 
-
-**Example code for finding fastq.gz files in nested directory structure and creating symlinks:**
-```
-find /path/to/source/ -type f (-mindepth n) -exec ln -s -- {} ./raw_data/ \;
+# Create symlinks for fastq files spread-out within a nested directory
+# nextflow requires files to be within a single level directory, to accomplish
+# this you can use the find command below. Note: This assumes that only fastq
+# files are located within /path/to/dir/:
+find /path/to/dir/ -type f (-mindepth n) -exec ln -s {} ./raw_data/ \;
 ```
 
 ### 2) Create a config file
