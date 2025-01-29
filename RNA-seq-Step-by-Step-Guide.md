@@ -27,7 +27,7 @@ Create a top level nextflow directory for your project with a unique name to exe
 
 Each nextflow project directory must contain at a minimum the following elements before executing. 
  - **raw_data/** - a subdirectory with symlinks to all original raw fastq files that will be processed
- - **Nextflow.config** - a configuration file for nextflow (For details check out the [Create a config file](#2-create-a-config-file) section)
+ - **nextflow.config** - a configuration file for nextflow (For details check out the [Create a config file](#2-create-a-config-file) section)
  - **samplesheet.csv** - a sample sheet listing all the samples and their corresponding fastq files (For details check out the [Create a sample sheet](#3-create-a-sample-sheet) section)
 
 ## Preparing and Running nextflow
@@ -54,7 +54,7 @@ find /path/to/dir/ -type f (-mindepth n) -exec ln -s {} ./raw_data/ \;
 ```
 
 ### 2) Create a config file
-The config file informs nextflow to implement singularity containers, mount the input directory to singularity, and execute everything through the Slurm job controller. By default the outputs will be under the directory specified by nextflow, so at this point everything is automatically organized by nextflow. If you have trouble with singularity containers at any point, try specifying the input directory with ‘--bind’ or ‘-B’ flag. More information [here](https://docs.sylabs.io/guides/3.0/user-guide/bind_paths_and_mounts.html).
+The config file informs nextflow to implement singularity containers, mount the input directory to singularity, and execute everything through Slurm. By default, the outputs will be under the directory specified by nextflow. If you have trouble with singularity containers, try specifying the input directory with the `--bind` or `-B` flag. For more information please visit [here](https://docs.sylabs.io/guides/3.0/user-guide/bind_paths_and_mounts.html).
 
 Create a new file named `nextflow.config` in the top-level project directory that has the following content:
 
@@ -66,18 +66,19 @@ process.executor = 'slurm'
 
 ### 3) Create a sample sheet
 
-A sample sheet is required to run this nextflow pipeline. For the purposes of our staff, the sample sheet will always be titled samplesheet.csv. A sample sheet example and requirements can currently be found [here](https://nf-co.re/rnaseq/3.17.0/docs/usage/#full-samplesheet).  We have listed the current minimum requirements below.
+To properly run this pipeline as implemented for our server, we require a sample sheet named `samplesheet.csv` that meets the nf-core team [requirements](https://nf-co.re/rnaseq/3.17.0/docs/usage/#full-samplesheet). We also listed the minimum requirements below with examples using both **paired-end** and **single-end** data:
 
 **Minimum Requirements**
-- The first four columns must match the following defined columns. *It is recommended that you obtain all of this information from the Principal Investigator (PI) before beginning analysis.*
-- **sample** - Unique sample identifier. Rows with the same sample identifier are considered technical replicates and merged automatically.
-- **fastq_1** = Full path to the forward read. File has to be gzipped and have the extension “.fastq.gz” or “.fq.gz”.
-- **fastq_2** - Full path to the reverse read. This column is left blank if single-end data. File has to be gzipped and have the extension “.fastq.gz” or “.fq.gz”.
-- **strandedness** - Sample strand-specificity. Must be one of unstranded, forward, reverse or auto. (If you set the strandedness value to [auto](https://nf-co.re/rnaseq/3.17.0/docs/usage/#strandedness-prediction), the pipeline will sub-sample the input FastQ files to 1 million reads, use Salmon Quant to automatically infer the strandedness, and then propagate this information through the rest of the pipeline.)
-- Must be a comma separate file (.csv)
-- Title the samplesheet.csv 
+- Comma separate file (.csv) with the name `samplesheet.csv` 
+- Must contain the following four columns:
+  - **sample** - Unique sample identifier. Rows with the same sample identifier are considered technical replicates and merged automatically.
+  - **fastq_1** - Full path to the forward read. File has to be gzipped and have the extension `.fastq.gz` or `.fq.gz`
+  - **fastq_2** - Full path to the reverse read. File has to be gzipped and have the extension `.fastq.gz` or `.fq.gz`. Note: This column is left blank for single-end data
+  - **strandedness** - Sample strand-specificity. Must be one of `unstranded`, `forward`, `reverse` or `auto`. If strandedness is set to auto, the pipeline will sub-sample the input FastQ files to 1 million reads, use Salmon Quant to automatically infer the strandedness, and propagate this information through the rest of the pipeline (see [link](https://nf-co.re/rnaseq/3.17.0/docs/usage/#strandedness-prediction) for more details).
 
-**Paired-End Data Example of Sample Sheet**
+ > Attention: It is recommended that you obtain all of this information from the PI before beginning the analysis
+
+**Paired-End Example**
 ```
 sample,fastq_1,fastq_2,strandedness
 CONTROL_REP1,./raw_data/AEG588A1_S1_L002_R1_001.fastq.gz,./raw_data/AEG588A1_S1_L002_R2_001.fastq.gz,forward
@@ -85,7 +86,7 @@ CONTROL_REP2,./raw_data/AEG588A2_S2_L002_R1_001.fastq.gz,./raw_data/AEG588A2_S2_
 CONTROL_REP3,./raw_data/AEG588A3_S3_L002_R1_001.fastq.gz,./raw_data/AEG588A3_S3_L002_R2_001.fastq.gz,forward
 ```
 
-**Single-End Data Example of Sample Sheet**
+**Single-End Example**
 ```
 sample,fastq_1,fastq_2,strandedness
 TREATMENT_REP1,./raw_data/AEG588A4_S4_L003_R1_001.fastq.gz,,reverse
@@ -105,13 +106,17 @@ SUFFIX_FWD=_R1.fastq.gz
 SUFFIX_REV=_R2.fastq.gz
 echo "sample,fastq_1,fastq_2,strandedness" > samplesheet.csv
 for file in ./raw_data/*${SUFFIX_FWD}; do
+
     # Extract the sample name by removing ${SUFFIX_FWD}' from the file name
     sample_name=$(basename "$file" ${SUFFIX_FWD})
+
     # Define the Read 1 and Read 2 file paths
     read1_file="$PWD/raw_data/${sample_name}${SUFFIX_FWD}"
     read2_file="$PWD/raw_data/${sample_name}${SUFFIX_REV}"
+
     # Append the sample info to the sheet with strandedness set to "auto"
     echo "${sample_name},${read1_file},${read2_file},auto" >> samplesheet.csv
+
 done
 ```
 
@@ -120,12 +125,16 @@ done
 SUFFIX_FWD=_R1.fastq.gz
 echo "sample,fastq_1,fastq_2,strandedness" > samplesheet.csv
 for file in ./raw_data/*${SUFFIX_FWD}; do
+
     # Extract the sample name by removing ${SUFFIX_FWD}' from the file name
     sample_name=$(basename "$file" ${SUFFIX_FWD})
+
     # Define the Read 1 and Read 2 file paths
     read1_file="$PWD/raw_data/${sample_name}${SUFFIX_FWD}"
+
     # Append the sample info to the sheet with strandedness set to "auto"
     echo "${sample_name},${read1_file},,auto" >> samplesheet.csv
+
 done
 ```
 	
