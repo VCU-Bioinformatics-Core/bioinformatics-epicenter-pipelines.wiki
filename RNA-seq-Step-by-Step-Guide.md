@@ -4,34 +4,36 @@
 This document provides a standardized procedure for setting up and running the `nf-core/rnaseq` on the `apollo.hprc.vcu.edu server`. We have broken up this guide into the following sections:
  - [Environment Setup](#environment-setup)
  - [Directory Setup](#directory-setup)
- - [Preparing and Running Nextflow](#preparing-and-running-nextflow)
+ - [Preparing and Running nextflow](#preparing-and-running-nextflow)
  - [Recommended Parameters for special cases](#recommended-parameters-for-special-cases)
 
 ### Pipeline Source & Version
 `nf-core/rnaseq` ([Version 3.17.0](https://nf-co.re/rnaseq/3.17.0/))<br>
 
 ## Environment Setup
-- Temporary Step: Install **NextFlow v24.10.2.5932 or later** in your home directory. Once the HPRC installs on the cluster this will not be necessary.
-- Basic requirements for Nextflow are listed [here](https://www.nextflow.io/docs/latest/install.html#requirements). Nextflow requires Bash 3.2 (or later) and Java 17 (or later, up to 23).
-- For use on apollo, load the following modules: 
+- Install `nextflow v24.10.2.5932` (or later) (temporary step, see Note 2): 
+  - Install in your home directory using the instructions listed [here](https://www.nextflow.io/docs/latest/install.html#requirements)
+  - *Note 1:* nextflow requires Bash 3.2 (or later) and Java 17 (or later, up to 23)
+  - *Note 2:* Once nextflow is installed system-wide on the cluster this will not be necessary
+- Load the following modules: 
 ```
-singularity/4.0.1
-nextflow/24.10.2.5932 (when installed on Apollo)
-java/17.0.2
+module load java/17.0.2
+module load singularity/4.0.1
 ```
+<!--module load nextflow/24.10.2.5932 # (when installed on Apollo)-->
 
 ## Directory Setup
-Create a top level nextflow directory for your project with a unique name to execute the NextFlow pipeline and store all the input and output files. Nextflow will generate the working directory and output directory in the top level project directory.
+Create a top level nextflow directory for your project with a unique name to execute the nextFlow pipeline and store all the input and output files. nextflow will generate the working directory and output directory in the top level project directory.
 
-Each Nextflow project directory must contain at a minimum the following elements before executing. 
- - **raw_data/ subdirectory** - This subdirectory should contain symlinks to all original raw fastq files that will be included in the analysis.
- - **Nextflow.config file** - Obtain config file from github. See below for more details
- - **samplesheet.csv** - A Sample sheet is project specific. Example sample sheet is on github and screenshots are below.
+Each nextflow project directory must contain at a minimum the following elements before executing. 
+ - **raw_data/** - a subdirectory with symlinks to all original raw fastq files that will be processed
+ - **Nextflow.config** - a configuration file for nextflow (For details check out the [Create a config file](#create-a-config-file) section)
+ - **samplesheet.csv** - a sample sheet listing all the samples and their corresponding fastq files (For details check out the *Create a sample sheet* section)
 
-## Preparing and Running Nextflow
-### 1) Make raw data available in the Nextflow project directory. 
+## Preparing and Running nextflow
+### 1) Make raw data available in the nextflow project directory. 
 
-To keep the paths in the sample sheet from getting very long and unruly, symlinks to the raw data files you want to include in an analysis must be created in the Nextflow project directory.
+To keep the paths in the sample sheet from getting very long and unruly, symlinks to the raw data files you want to include in an analysis must be created in the nextflow project directory.
 
 > Important: using symlinks avoids duplicating files and conserves storage. 
 
