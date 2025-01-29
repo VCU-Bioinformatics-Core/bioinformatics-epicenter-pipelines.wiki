@@ -1,9 +1,9 @@
 # RNA-seq Step by Step Guide
 This document provides a standardized procedure for setting up and running the `Nextflow nf-core RNASeq pipeline` on the apollo.hprc.vcu.edu server. We have broken up this guide into the following sections:
-[Environment Setup](#environment-setup)
-[Directory Setup](#directory-setup)
-[Preparing and Running Nextflow](#preparing-and-running-nextflow)
-[Recommended Parameters for special cases](#recommended-parameters-for-special-cases)
+ - [Environment Setup](#environment-setup)
+ - [Directory Setup](#directory-setup)
+ - [Preparing and Running Nextflow](#preparing-and-running-nextflow)
+ - [Recommended Parameters for special cases](#recommended-parameters-for-special-cases)
 
 ## Environment Setup
 - Temporary Step: Install **NextFlow v24.10.2.5932 or later** in your home directory. Once the HPRC installs on the cluster this will not be necessary.
