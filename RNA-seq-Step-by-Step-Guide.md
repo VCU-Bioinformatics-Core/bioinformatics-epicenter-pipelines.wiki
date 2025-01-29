@@ -75,6 +75,8 @@ singularity.autoMounts = true
 process.executor = 'slurm'
 ```
 
+Alternatively, you can download from our repository here: [link](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/nextflow.config)
+
 #### Step 3) Create a sample sheet
 
 To properly run this pipeline as implemented for our server, we require a sample sheet named `samplesheet.csv` that meets the nf-core team [requirements](https://nf-co.re/rnaseq/3.17.0/docs/usage/#full-samplesheet). We also listed the minimum requirements below with examples using both **paired-end** and **single-end** data:
@@ -183,6 +185,8 @@ GTF_FILE=/path/to/gtf
 GEN_INDEX=/path/to/prebuilt/index/
 nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star-index $GEN_INDEX -profile singularity
 ```
+
+For an example bash script check out: [link](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/nextflow_script.sh)
 
 ## Important Notes & FAQs
  - Attention: Please make sure to set reference paths to your specific organism
