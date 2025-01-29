@@ -10,7 +10,7 @@ This document provides a standardized procedure for setting up and running the `
 ### Pipeline Source & Version
 `nf-core/rnaseq` ([Version 3.17.0](https://nf-co.re/rnaseq/3.17.0/))<br>
 
-## Environment Setup
+## Preparing Your Environment
 - Install `nextflow v24.10.2.5932` (or later) (temporary step, see Note 2): 
   - Install in your home directory using the instructions listed [here](https://www.nextflow.io/docs/latest/install.html#requirements)
   - *Note 1:* nextflow requires Bash 3.2 (or later) and Java 17 (or later, up to 23)
@@ -22,16 +22,19 @@ module load singularity/4.0.1
 ```
 <!--module load nextflow/24.10.2.5932 # (when installed on Apollo)-->
 
-## Directory Setup
-Create a top level nextflow directory for your project with a unique name to execute the nextflow pipeline and store all the input and output files. nextflow will generate the working directory and output directory in the top level project directory.
+##  Preparing Your Data
 
-Each nextflow project directory must contain at a minimum the following elements before executing. 
+### Setup Your Project Directory
+Create a top level nextflow directory for your project with a unique name. All input and output files will be be stored here.
+
+Each nextflow project directory must contain the following elements before executing: 
  - **raw_data/** - a subdirectory with symlinks to all original raw fastq files that will be processed
  - **nextflow.config** - a configuration file for nextflow (For details check out the [Create a config file](#2-create-a-config-file) section)
  - **samplesheet.csv** - a sample sheet listing all the samples and their corresponding fastq files (For details check out the [Create a sample sheet](#3-create-a-sample-sheet) section)
 
-## Preparing and Running nextflow
-### 1) Make raw data available in the nextflow project directory. 
+We will cover these requirements much more in the next steps.
+
+#### Step 1) Make raw data available in the nextflow project directory. 
 
 To improve data processing and simplify paths within our sample sheets we symlink our fastq data to the `./raw_data/` directory.
 
@@ -53,7 +56,7 @@ cp -s /path/to/dir/* ./raw_data/
 find /path/to/dir/ -type f (-mindepth n) -exec ln -s {} ./raw_data/ \;
 ```
 
-### 2) Create a config file
+#### Step 2) Create a config file
 The config file informs nextflow to implement singularity containers, mount the input directory to singularity, and execute everything through Slurm. By default, the outputs will be under the directory specified by nextflow. If you have trouble with singularity containers, try specifying the input directory with the `--bind` or `-B` flag. For more information please visit [here](https://docs.sylabs.io/guides/3.0/user-guide/bind_paths_and_mounts.html).
 
 Create a new file named `nextflow.config` in the top-level project directory that has the following content:
@@ -64,7 +67,7 @@ singularity.autoMounts = true
 process.executor = 'slurm'
 ```
 
-### 3) Create a sample sheet
+#### Step 3) Create a sample sheet
 
 To properly run this pipeline as implemented for our server, we require a sample sheet named `samplesheet.csv` that meets the nf-core team [requirements](https://nf-co.re/rnaseq/3.17.0/docs/usage/#full-samplesheet). We also listed the minimum requirements below with examples using both **paired-end** and **single-end** data:
 
@@ -138,49 +141,43 @@ for file in ./raw_data/*${SUFFIX_FWD}; do
 done
 ```
 	
-### 4) Pipeline Execution
+## Running the Pipeline
 
-Submit as bash script or run a tmux session. Recommend using tmux if debugging.
-TMUX session.
-Helpful Tip:  Tmux by default does not allow you to scroll back up the screen.  Type to following to allow scrolling within the tmux window: Ctrl-b, then type :set -g mouse on
-Get a tmux session (preferred not necessary)
+To facilitate interactivity, we will utilize tmux in the following steps. This is optional and may be skipped for subsequent runs.
+Helpful Tip: by default tmux does not allow you to scroll back up the screen. Using the following to allow scrolling: `Ctrl-b`, then type `:set -g mouse on`
 
+#### Step 1) Start a tmux session
 ```
 tmux
 ```
 
-Get a node inside the tmux session (not necessary)
-
+**Start a SLURM interactive session (optional)**
 ```
 srun --cpus-per-task 8 --mem 32G --pty bash
 ```
 
-A basic RNA-seq workflow minimum requirements are the following. Please reference the parameters [here](https://nf-co.re/rnaseq/3.17.0/parameters/) for customizing the pipeline.
+#### Step 2) Compile a reference genome
 
-Compiling reference genome index from scratch
+**From scratch**
 ```
 GTF_FILE=/path/to/gtf
 GEN_FA=/path/to/FASTA/genome
 nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --fasta $GEN_FA --save_reference -profile singularity
 ```
 
-Pre- built genome index
+**From a Pre-built genome index**
 ```
 GTF_FILE=/path/to/gtf
 GEN_INDEX=/path/to/prebuilt/index/
 nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star-index $GEN_INDEX -profile singularity
 ```
 
-
-
 Genomes that have already been compiled:
  - Human (pending)
  - Mouse (GRCm39)
-  - /lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index
-  - Requires the use of the `--gencode` flag as this uses a gencode GTF file.
+   - Stored at: `/lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index`
+   - Requires the use of the `--gencode` flag as this uses a gencode GTF file
 
-## Recommended Parameters for special cases
-
-NOTE: Please make sure to add proper reference paths specific to the organism. You can put the above commands in bash script, create a bash run_script for nextflow. If you would like to rerun it for whatever reason, it has the ability to pick up where it stopped as ‘-resume’ command is included. 
-
-<!--## Troubleshooting:-->
+## Important Notes & FAQs
+ - Attention: Please make sure to set reference paths to your specific organism
+ - What do I do if my job is prematurely terminated? We recommend storing the nextflow commands within a bash script. When your processing is interrupted nextflow contains a `-resume` argument that will direct nextflow to process tasks that have not been completed successfully
