@@ -23,26 +23,30 @@ This document provides a standardized procedure for setting up and running the `
 ## Preparing Your Environment
 - Install `nextflow v24.10.2.5932` (or later) (temporary step, see Note 2): 
   - Install in your home directory using the instructions listed [here](https://www.nextflow.io/docs/latest/install.html#requirements)
-  - *Note 1:* nextflow requires Bash 3.2 (or later) and Java 17 (or later, up to 23)
-  - *Note 2:* Once nextflow is installed system-wide on the cluster this will not be necessary
-- Load the following modules: 
+  - *Note 1:* nextflow requires Bash 3.2 (or later) and Java 17 (or later, up to 23), which are already installed on Apollo.
+  - *Note 2:* Once nextflow is installed system-wide on the cluster this will not be necessary.
+- The following modules must be loaded if you are running nf-core from the command line. Otherwise, these commands can be loaded in the bash or slurm script: 
 ```
 module load java/17.0.2
 module load singularity/4.0.1
 ```
 <!--module load nextflow/24.10.2.5932 # (when installed on Apollo)-->
+- Create a new GitHub repository for your project using the BISR template project [VCU-Bioinformatics-Core/nf-core-rnaseq](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq)
 
 ##  Preparing Your Data
 
 ### Setup Your Project Directory
-Create a top level nextflow directory for your project with a unique name. All input and output files will be be stored here.
+<!--Create a top level nextflow directory for your project with a unique name. All input and output files will be be stored here.-->
+Clone the GitHub repository you just created to Apollo.  This will be your top level project directory.
 
 Each nextflow project directory must contain the following elements before executing: 
  - **raw_data/** - a subdirectory with symlinks to all original raw fastq files that will be processed
  - **nextflow.config** - a configuration file for nextflow (For details check out the [Create a config file](#2-create-a-config-file) section)
  - **samplesheet.csv** - a sample sheet listing all the samples and their corresponding fastq files (For details check out the [Create a sample sheet](#3-create-a-sample-sheet) section)
 
-We will cover these requirements much more in the next steps.
+Optional elements:
+ - **params.yaml** - a parameter specification file that can be used instead of including them in the Nextflow run command.
+ - **command.sh** - a bash or slurm script that contains the Nextflow run command, and parameters if no params.yaml file is specified.
 
 #### Step 1) Make raw data available in the nextflow project directory
 
@@ -65,7 +69,9 @@ find /path/to/dir/ -type f (-mindepth n) -exec ln -s {} ./raw_data/ \;
 ```
 
 #### Step 2) Create a config file
-The config file informs nextflow to implement singularity containers, mount the input directory to singularity, and execute everything through Slurm. By default, the outputs will be under the directory specified by nextflow. If you have trouble with singularity containers, try specifying the input directory with the `--bind` or `-B` flag. For more information please visit [here](https://docs.sylabs.io/guides/3.0/user-guide/bind_paths_and_mounts.html).
+\*\* **If you cloned the GitHub repo this will already be created and you can skip to Step 3.** \*\*
+
+The config file informs nextflow to implement singularity containers, mount the input directory to singularity, and execute everything through Slurm. By default, the outputs will be under the directory specified by nextflow. 
 
 Create a new file named `nextflow.config` in the top-level project directory that has the following content:
 
@@ -75,11 +81,14 @@ singularity.autoMounts = true
 process.executor = 'slurm'
 ```
 
-Alternatively, you can download from our repository here: [link](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/nextflow.config)
+Alternatively, you can download from our repository [HERE](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/nextflow.config).
 
-#### Step 3) Create a sample sheet
+**Troubleshooting:** If you have trouble with singularity containers, try specifying the input directory with the `--bind` or `-B` flag. For more information please visit [here](https://docs.sylabs.io/guides/3.0/user-guide/bind_paths_and_mounts.html).
 
-To properly run this pipeline as implemented for our server, we require a sample sheet named `samplesheet.csv` that meets the nf-core team [requirements](https://nf-co.re/rnaseq/3.17.0/docs/usage/#full-samplesheet). We also listed the minimum requirements below with examples using both **paired-end** and **single-end** data:
+#### Step 3) Create/Edit the sample sheet
+\*\* **If you cloned the GitHub repo you will have an example sample sheet you can edit.** \*\*
+
+To run this pipeline Nextflow requires a sample sheet. For each BISR project we recommend using the generic name `samplesheet.csv`, however, you can choose a different name and edit the run command accordingly. The sample sheet must be formatted to meet the nf-core team [requirements](https://nf-co.re/rnaseq/3.17.0/docs/usage/#full-samplesheet). We also listed the minimum requirements below with examples using both **paired-end** and **single-end** data:
 
 **Minimum Requirements**
 - Comma separate file (.csv) with the name `samplesheet.csv` 
@@ -88,7 +97,8 @@ To properly run this pipeline as implemented for our server, we require a sample
   - **fastq_1** - Full path to the forward read. File has to be gzipped and have the extension `.fastq.gz` or `.fq.gz`
   - **fastq_2** - Full path to the reverse read. File has to be gzipped and have the extension `.fastq.gz` or `.fq.gz`. Note: This column is left blank for single-end data
   - **strandedness** - Sample strand-specificity. Must be one of `unstranded`, `forward`, `reverse` or `auto`. If strandedness is set to auto, the pipeline will sub-sample the input FastQ files to 1 million reads, use Salmon Quant to automatically infer the strandedness, and propagate this information through the rest of the pipeline (see [link](https://nf-co.re/rnaseq/3.17.0/docs/usage/#strandedness-prediction) for more details).
-  - **Attention: It is recommended that you obtain all of this information from the PI before beginning the analysis**
+
+\*\* **Attention: It is recommended that you obtain all of this information from the PI before beginning the analysis** \*\*
 
 **Paired-End Example**
 ```
@@ -153,7 +163,7 @@ done
 ## Running the Pipeline
 
 To facilitate interactivity, we will utilize tmux in the following steps. This is optional and may be skipped for subsequent runs.
-Helpful Tip: by default tmux does not allow you to scroll back up the screen. Using the following to allow scrolling: `Ctrl-b`, then type `:set -g mouse on`
+Helpful Tip: by default tmux does not allow you to scroll back up the screen. Use the following commands while in a tmux session to allow scrolling: type `Ctrl-b`, then type `:set -g mouse on`
 
 #### Step 1) Start a tmux session
 ```
@@ -162,7 +172,7 @@ tmux
 
 *Start a SLURM interactive session (optional)*
 ```
-srun --cpus-per-task 8 --mem 32G --pty bash
+srun --cpus-per-task 1 --mem 4G --pty bash
 ```
 
 #### Step 2) Compile a reference genome
