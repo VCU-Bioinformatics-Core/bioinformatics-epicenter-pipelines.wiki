@@ -17,8 +17,8 @@ This document provides a standardized procedure for setting up and running the `
  - [Important Notes & FAQs](#important-notes--faqs)
 
 ### Pipeline Source & Version
-`nf-core/rnaseq` ([Version 3.17.0](https://nf-co.re/rnaseq/3.17.0/))<br>
-`Corresponding Repo` [link](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq)
+`nf-core/rnaseq` (Latest stable release is [Version 3.18.0](https://nf-co.re/rnaseq/3.18.0/))<br>
+`BISR Template Repo` [VCU-Bioinformatics-Core/nf-core-rnaseq](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq)
 
 ## Preparing Your Environment
 - Install `nextflow v24.10.2.5932` (or later) (temporary step, see Note 2): 
@@ -31,7 +31,13 @@ module load java/17.0.2
 module load singularity/4.0.1
 ```
 <!--module load nextflow/24.10.2.5932 # (when installed on Apollo)-->
-- Create a new GitHub repository for your project using the BISR template project [VCU-Bioinformatics-Core/nf-core-rnaseq](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq)
+
+## Using the GitHub Template Repository
+BISR has a template GitHub repository you can utilize to set up your project directory, or you can follow the instructions below to set up manually without GitHub. To use the GutHub template do the following:
+
+- Navigate to the BIST GitHub organization [VCU-Bioinformatics-Core](https://github.com/VCU-Bioinformatics-Core)
+- Create a new GitHub repository for your project, and select the BISR template project from the template drop-down menu ([VCU-Bioinformatics-Core/nf-core-rnaseq](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq))
+- Give your new project a different name and clone it. Then update as needed.
 
 ##  Preparing Your Data
 
@@ -45,7 +51,7 @@ Each nextflow project directory must contain the following elements before execu
  - **samplesheet.csv** - a sample sheet listing all the samples and their corresponding fastq files (For details check out the [Create a sample sheet](#3-create-a-sample-sheet) section)
 
 Optional elements:
- - **params.yaml** - a parameter specification file that can be used instead of including them in the Nextflow run command.
+ - **nf-params.json** - a parameter specification file that can be used instead of including them in the Nextflow run command.
  - **command.sh** - a bash or slurm script that contains the Nextflow run command, and parameters if no params.yaml file is specified.
 
 #### Step 1) Make raw data available in the nextflow project directory
@@ -161,6 +167,49 @@ done
 ```
 	
 ## Running the Pipeline
+
+This pipeline can be run through a Slurm submission script, or on the command line using a tmux session.  We recommend a tmux session and provide those instructions below. In either case you will need to create a command.sh script that contains your Nextflow command and its parameters (examples provided in the template repo), or create a params.json file to pass to the Nextflow command.
+
+### Method 1. Using a params.json file \*\*Recommended Method\*\*
+#### Step 1) Create the params.json file
+First the json file has to be created. There are 2 ways to do this:
+
+- **Using the Launch Pipeline Tool** \*\*Recommended\*\*
+  - Use the nf-core/rnaseq [Launch Pipeline](https://oldsite.nf-co.re/launch?id=1738855282_80f20842aa6f) tool to enter in all your parameters and download a params.json file to use in your project.
+  - \***Note: Recommend leaving the `-name` parameter blank as it will require you to change this every time you need to resume the pipeline due to a failure.**
+
+- **Manual Method**
+  - Review the required and available parameters on the nf-core/rnaseq [parameters page](https://nf-co.re/rnaseq/3.18.0/parameters/).
+  - Edit the `nf-params.json` file to include the parameters needed for your analysis, or create this file from scratch if you did not clone the template repository.
+
+#### Step 2) Run the NextFlow command in tmux
+The Nextflow command that uses the params.json file is listed below, however, we this is saved in the command_use-params.sh script in the template repo, so you just have to source that script to run.
+
+```nextflow run nf-core/rnaseq -r 3.17.0 -profile singularity -resume -params-file nf-params.json```
+
+- **Running the pipeline interactively in `tmux`**
+  - To facilitate interactivity, we will utilize tmux in the following steps. This is optional and may be skipped for subsequent runs.
+  - *Helpful Tip*: by default tmux does not allow you to scroll back up the screen. Use the following commands while in a tmux session to allow scrolling: type `Ctrl-b`, then type `:set -g mouse on`
+
+  - Start a tmux session
+```bash
+tmux new -s nexflow_run
+```
+
+  - *Start a SLURM interactive session (optional)*
+```bash
+srun --cpus-per-task 1 --mem 4G --pty bash
+```
+
+  - Source the command bash script
+```
+source command_use-params.sh
+```
+
+
+
+
+
 
 ### 1. Quick Start (Using demo command.sh scripts)
 For a quick start, run the nextflow nf-core/rnaseq version 3.17 pipeline with default parameters for BISR using the provided command.sh scripts. There are two versions of this command.sh that can be found on the github shown below.
