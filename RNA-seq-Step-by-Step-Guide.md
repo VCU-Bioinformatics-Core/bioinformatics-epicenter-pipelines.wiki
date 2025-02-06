@@ -165,12 +165,12 @@ done
 ### 1. Quick Start (Using demo command.sh scripts)
 For a quick start, run the nextflow nf-core/rnaseq version 3.17 pipeline with default parameters for BISR using the provided command.sh scripts. There are two versions of this command.sh that can be found on the github shown below.
 
-The first is to generate and save a new reference genome index for STAR, Salmon, and RSEM. [link](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_save_ref.sh)
+The [first](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_save_ref.sh)is to generate and save a new reference genome index for STAR, Salmon, and RSEM. 
 ```bash
 source command_save_ref.sh
 ```
 
-The second is used when loading a previously built reference genome. [link](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_load_ref.sh)
+The [second](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_load_ref.sh)is used when loading a previously built reference genome.
 ```bash
 source command_load_ref.sh
 ```
@@ -197,7 +197,7 @@ module load singularity/4.0.1
 
 #### Step 3) Run the nf-core/rnaseq version 3.17 pipeline with default parameters
 
-##### Version to generate new genome index. 
+##### Version to generate new genome index 
 ```
 GTF_FILE=/path/to/gtf
 GEN_FA=/path/to/FASTA/genome
@@ -217,10 +217,10 @@ STAR_IND=/path/to/prebuilt/index/star/
 SALMON_IND=/path/to/prebuilt/index/salmon/
 nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star_index $STAR_IND --salmon_index $SALMON_IND --profile singularity
 ```
-#### Step 4) Detach from tmux.
+#### Step 4) Detach from tmux
 Press Ctrl + B, then D.
 
-#### Step 5) Reattach using the following.
+#### Step 5) Reattach to tmux
 ```bash
 tmux attach -t nexflow_run
 ```
