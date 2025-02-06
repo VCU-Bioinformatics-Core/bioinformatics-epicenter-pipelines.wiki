@@ -165,12 +165,12 @@ done
 ### 1. Quick Start (Using demo command.sh scripts)
 For a quick start, run the nextflow nf-core/rnaseq version 3.17 pipeline with default parameters for BISR using the provided command.sh scripts. There are two versions of this command.sh that can be found on the github shown below.
 
-The [first](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_save_ref.sh)is to generate and save a new reference genome index for STAR, Salmon, and RSEM. 
+The [first](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_save_ref.sh) is to generate and save a new reference genome index for STAR, Salmon, and RSEM. 
 ```bash
 source command_save_ref.sh
 ```
 
-The [second](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_load_ref.sh)is used when loading a previously built reference genome.
+The [second](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_load_ref.sh) is used when loading a previously built reference genome.
 ```bash
 source command_load_ref.sh
 ```
