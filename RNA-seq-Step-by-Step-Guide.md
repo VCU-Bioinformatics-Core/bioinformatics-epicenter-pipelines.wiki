@@ -162,42 +162,69 @@ done
 	
 ## Running the Pipeline
 
-To facilitate interactivity, we will utilize tmux in the following steps. This is optional and may be skipped for subsequent runs.
-Helpful Tip: by default tmux does not allow you to scroll back up the screen. Use the following commands while in a tmux session to allow scrolling: type `Ctrl-b`, then type `:set -g mouse on`
+### 1. Quick Start (Using demo command.sh scripts)
+For a quick start, run the nextflow nf-core/rnaseq version 3.17 pipeline with default parameters for BISR using the provided command.sh scripts. There are two versions of this command.sh that can be found on the github shown below.
+
+The first is to generate and save a new reference genome index for STAR, Salmon, and RSEM. [link](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_save_ref.sh)
+```bash
+source command_save_ref.sh
+```
+
+The second is used when loading a previously built reference genome. [link](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_load_ref.sh)
+```bash
+source command_load_ref.sh
+```
+
+### 2. Running the pipeline interactively in `tmux`
+To facilitate interactivity, we will utilize tmux in the following steps. This is optional and may be skipped for subsequent runs.\
+*Helpful Tip*: by default tmux does not allow you to scroll back up the screen. Use the following commands while in a tmux session to allow scrolling: type `Ctrl-b`, then type `:set -g mouse on`
 
 #### Step 1) Start a tmux session
-```
-tmux
+```bash
+tmux new -s nexflow_run
 ```
 
 *Start a SLURM interactive session (optional)*
-```
+```bash
 srun --cpus-per-task 1 --mem 4G --pty bash
 ```
 
-#### Step 2) Compile a reference genome
+#### Step 2) Load Modules
+```bash
+module load java/17.0.2
+module load singularity/4.0.1
+```
 
+#### Step 3) Run the nf-core/rnaseq version 3.17 pipeline with default parameters
+
+##### Version to generate new genome index. 
 ```
 GTF_FILE=/path/to/gtf
 GEN_FA=/path/to/FASTA/genome
 nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --fasta $GEN_FA --save_reference -profile singularity
 ```
 
+##### Version to load existing genome index
 Genomes that have already been compiled:
  - Human (pending)
  - Mouse (GRCm39)
    - Stored at: `/lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index`
    - Requires the use of the `--gencode` flag as this uses a gencode GTF file
 
-#### Step 3) Run the pipeline
 ```
 GTF_FILE=/path/to/gtf
-GEN_INDEX=/path/to/prebuilt/index/
-nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star-index $GEN_INDEX -profile singularity
+STAR_IND=/path/to/prebuilt/index/star/
+SALMON_IND=/path/to/prebuilt/index/salmon/
+nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star_index $STAR_IND --salmon_index $SALMON_IND --profile singularity
+```
+#### Step 4) Detach from tmux.
+Press Ctrl + B, then D.
+
+#### Step 5) Reattach using the following.
+```bash
+tmux attach -t nexflow_run
 ```
 
-For an example bash script check out: [link](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/nextflow_script.sh)
-
 ## Important Notes & FAQs
- - Attention: Please make sure to set reference paths to your specific organism
+ - **Attention: Please make sure to set reference paths to your specific organism**
  - What do I do if my job is prematurely terminated? We recommend storing the nextflow commands within a bash script. When your processing is interrupted nextflow contains a `-resume` argument that will direct nextflow to process tasks that have not been completed successfully
