@@ -206,73 +206,61 @@ srun --cpus-per-task 1 --mem 4G --pty bash
 source command_use-params.sh
 ```
 
+  - To detach from tmux: Press Ctrl + B, then D.
+
+  - To reattach to tmux
+```bash
+tmux attach -t nexflow_run
+```
 
 
+### Method 2. Including parameters on the command line
+If prefered, you can also profive all parameters to Nextflow directly in the nextflow command. For a quick start, BISR has provided two versions of this in command.sh scripts in the GitHub template repository.  Example of using these scripts is shown below. One example is provided for generating a reference genome index from scratch, and the other points to an existing reference genome index.
 
+\*\* It is recommended these are run in a tmux session as described above, or submitted to Slurm. \*\*
 
-
-### 1. Quick Start (Using demo command.sh scripts)
-For a quick start, run the nextflow nf-core/rnaseq version 3.17 pipeline with default parameters for BISR using the provided command.sh scripts. There are two versions of this command.sh that can be found on the github shown below.
-
-The [first](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_save_ref.sh) is to generate and save a new reference genome index for STAR, Salmon, and RSEM. 
+- The [first](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_save_ref.sh) is to generate and save a new reference genome index for STAR, Salmon, and RSEM. 
 ```bash
 source command_save_ref.sh
 ```
 
-The [second](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_load_ref.sh) is used when loading a previously built reference genome.
+- The [second](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq/blob/main/command_load_ref.sh) is used when loading a previously built reference genome.
 ```bash
 source command_load_ref.sh
 ```
 
-### 2. Running the pipeline interactively in `tmux`
-To facilitate interactivity, we will utilize tmux in the following steps. This is optional and may be skipped for subsequent runs.\
-*Helpful Tip*: by default tmux does not allow you to scroll back up the screen. Use the following commands while in a tmux session to allow scrolling: type `Ctrl-b`, then type `:set -g mouse on`
+## Appendix of Helpful Information
 
-#### Step 1) Start a tmux session
-```bash
-tmux new -s nexflow_run
-```
+### Reference Genome Index Generation
+To save space it is recommended reference genomes be indexed ONCE and then all future runs should point to the pre-generated index.  
 
-*Start a SLURM interactive session (optional)*
-```bash
-srun --cpus-per-task 1 --mem 4G --pty bash
-```
-
-#### Step 2) Load Modules
-```bash
-module load java/17.0.2
-module load singularity/4.0.1
-```
-
-#### Step 3) Run the nf-core/rnaseq version 3.17 pipeline with default parameters
-
-##### Version to generate new genome index 
+- **Generate new genome index:** If your reference index has not been generated yet, make sure to use the `--save_reference` option so the index is saved with the output. Example:
 ```
 GTF_FILE=/path/to/gtf
 GEN_FA=/path/to/FASTA/genome
-nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --fasta $GEN_FA --save_reference -profile singularity
+nextflow run nf-core/rnaseq -r 3.18.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --fasta $GEN_FA --save_reference -profile singularity
 ```
+- Once generated, move the index with appropriate versioning information to the BISR reference genome library directory for future use: `/lustre/home/mccbnfolab/ref_genomes/nextflow/`
 
-##### Version to load existing genome index
-Genomes that have already been compiled:
- - Human (pending)
- - Mouse (GRCm39)
-   - Stored at: `/lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index`
-   - Requires the use of the `--gencode` flag as this uses a gencode GTF file
+### Existing Reference Genome Usage
+
+- **Point Nextflow to existing indexes:** If your reference index has already been compiled, then use the appropriate options to direct Nextflow to these pre-generated indecies. Example:
 
 ```
 GTF_FILE=/path/to/gtf
 STAR_IND=/path/to/prebuilt/index/star/
 SALMON_IND=/path/to/prebuilt/index/salmon/
-nextflow run nf-core/rnaseq -r 3.17.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star_index $STAR_IND --salmon_index $SALMON_IND --profile singularity
+nextflow run nf-core/rnaseq -r 3.18.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star_index $STAR_IND --salmon_index $SALMON_IND --profile singularity
 ```
-#### Step 4) Detach from tmux
-Press Ctrl + B, then D.
 
-#### Step 5) Reattach to tmux
-```bash
-tmux attach -t nexflow_run
-```
+### Genomes that have already been compiled:
+ - Human (pending)
+ - Mouse (GRCm39)
+   - Stored at: `/lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index`
+   - Requires the use of the `--gencode` flag as this uses a gencode GTF file
+
+
+
 
 ## Important Notes & FAQs
  - **Attention: Please make sure to set reference paths to your specific organism**
