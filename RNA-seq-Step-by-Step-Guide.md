@@ -10,7 +10,7 @@
     - [Setup Your Project Directory](#setup-your-project-directory)
       - [Step 1) Make raw data available in the nextflow project directory](#step-1-make-raw-data-available-in-the-nextflow-project-directory)
       - [Step 2) Create a config file](#step-2-create-a-config-file)
-      - [Step 3) Create/Edit the sample sheet](#step-3-create/edit-the-sample-sheet)
+      - [Step 3) Create and Edit the sample sheet](#step-3-create-and-edit-the-sample-sheet)
   - [Running the Pipeline](#running-the-pipeline)
     - [Method 1. Using a params.json file \*\*Recommended Method\*\*](#method-1-using-a-params-json-file-recommended-method)
       - [Step 1) Create the params.json file](#step-1-create-the-params-json-file)
@@ -100,7 +100,7 @@ Alternatively, you can download from our repository [HERE](https://github.com/VC
 
 **Troubleshooting:** If you have trouble with singularity containers, try specifying the input directory with the `--bind` or `-B` flag. For more information please visit [here](https://docs.sylabs.io/guides/3.0/user-guide/bind_paths_and_mounts.html).
 
-#### Step 3) Create/Edit the sample sheet
+#### Step 3) Create and edit the sample sheet
 \*\* **If you cloned the GitHub repo you will have an example sample sheet you can edit.** \*\*
 
 To run this pipeline Nextflow requires a sample sheet. For each BISR project we recommend using the generic name `samplesheet.csv`, however, you can choose a different name and edit the run command accordingly. The sample sheet must be formatted to meet the nf-core team [requirements](https://nf-co.re/rnaseq/3.17.0/docs/usage/#full-samplesheet). We also listed the minimum requirements below with examples using both **paired-end** and **single-end** data:
