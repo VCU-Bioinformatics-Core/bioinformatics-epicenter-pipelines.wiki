@@ -19,7 +19,7 @@
   - [Appendix of Helpful Information](#appendix-of-helpful-information)
     - [Reference Genome Index Generation](#reference-genome-index-generation)
     - [Existing Reference Genome Usage](#existing-reference-genome-usage)
-    - [Genomes that have already been compiled:](#genomes-that-have-already-been-compiled:)
+    - [Genomes that have already been compiled](#genomes-that-have-already-been-compiled)
   - [Important Notes & FAQs](#important-notes-&-faqs)
 
 ## Introduction
@@ -264,7 +264,7 @@ SALMON_IND=/path/to/prebuilt/index/salmon/
 nextflow run nf-core/rnaseq -r 3.18.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star_index $STAR_IND --salmon_index $SALMON_IND --profile singularity
 ```
 
-### Genomes that have already been compiled:
+### Genomes that have already been compiled
  - Human (pending)
  - Mouse (GRCm39)
    - Stored at: `/lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index`
