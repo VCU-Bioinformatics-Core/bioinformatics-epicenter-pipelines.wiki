@@ -3,7 +3,7 @@
 ## Table of Contents
 
   - [Introduction](#introduction)
-    - [Pipeline Source & Version](#pipeline-source-&-version)
+    - [Pipeline Source and Version](#pipeline-source-and-version)
   - [Preparing Your Environment](#preparing-your-environment)
   - [Using the GitHub Template Repository](#using-the-github-template-repository)
   - [Preparing Your Data](#preparing-your-data)
@@ -25,7 +25,7 @@
 ## Introduction
 This document provides a standardized procedure for setting up and running the `nf-core/rnaseq` on the `apollo.hprc.vcu.edu server`.
 
-### Pipeline Source & Version
+### Pipeline Source and Version
 `nf-core/rnaseq` (Latest stable release is [Version 3.18.0](https://nf-co.re/rnaseq/3.18.0/))<br>
 `BISR Template Repo` [VCU-Bioinformatics-Core/nf-core-rnaseq](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq)
 
