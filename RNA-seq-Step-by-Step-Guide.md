@@ -1,20 +1,29 @@
 # RNA-seq Step by Step Guide
 
+## Table of Contents
+
+  - [Introduction](#introduction)
+    - [Pipeline Source & Version](#pipeline-source-&-version)
+  - [Preparing Your Environment](#preparing-your-environment)
+  - [Using the GitHub Template Repository](#using-the-github-template-repository)
+  - [Preparing Your Data](#preparing-your-data)
+    - [Setup Your Project Directory](#setup-your-project-directory)
+      - [Step 1) Make raw data available in the nextflow project directory](#step-1-make-raw-data-available-in-the-nextflow-project-directory)
+      - [Step 2) Create a config file](#step-2-create-a-config-file)
+      - [Step 3) Create/Edit the sample sheet](#step-3-create/edit-the-sample-sheet)
+  - [Running the Pipeline](#running-the-pipeline)
+    - [Method 1. Using a params.json file \*\*Recommended Method\*\*](#method-1-using-a-params-json-file-recommended-method)
+      - [Step 1) Create the params.json file](#step-1-create-the-params-json-file)
+      - [Step 2) Run the NextFlow command in tmux](#step-2-run-the-nextflow-command-in-tmux)
+    - [Method 2. Including parameters on the command line](#method-2-including-parameters-on-the-command-line)
+  - [Appendix of Helpful Information](#appendix-of-helpful-information)
+    - [Reference Genome Index Generation](#reference-genome-index-generation)
+    - [Existing Reference Genome Usage](#existing-reference-genome-usage)
+    - [Genomes that have already been compiled:](#genomes-that-have-already-been-compiled:)
+  - [Important Notes & FAQs](#important-notes-&-faqs)
+
 ## Introduction
-This document provides a standardized procedure for setting up and running the `nf-core/rnaseq` on the `apollo.hprc.vcu.edu server`. We have broken up this guide into the following sections:
- - [Preparing Your Environment](#preparing-your-environment)
-
- - [Preparing Your Data](#preparing-your-data)
-   - [Step 1) Make raw data available...](#step-1-make-raw-data-available-in-the-nextflow-project-directory)
-   - [Step 2) Create a config file](#step-2-create-a-config-file)
-   - [Step 3) Create a sample sheet](#step-3-create-a-sample-sheet)
-
- - [Running the Pipeline](#running-the-pipeline)
-   - [Step 1) Start a tmux session](#step-1-start-a-tmux-session)
-   - [Step 2) Compile a reference genome](#step-2-compile-a-reference-genome)
-   - [Step 3) Run the pipeline](#step-3-run-the-pipeline)
-
- - [Important Notes & FAQs](#important-notes--faqs)
+This document provides a standardized procedure for setting up and running the `nf-core/rnaseq` on the `apollo.hprc.vcu.edu server`.
 
 ### Pipeline Source & Version
 `nf-core/rnaseq` (Latest stable release is [Version 3.18.0](https://nf-co.re/rnaseq/3.18.0/))<br>
@@ -170,7 +179,9 @@ done
 
 This pipeline can be run through a Slurm submission script, or on the command line using a tmux session.  We recommend a tmux session and provide those instructions below. In either case you will need to create a command.sh script that contains your Nextflow command and its parameters (examples provided in the template repo), or create a params.json file to pass to the Nextflow command.
 
+<a id="method-1-using-a-params-json-file"></a>
 ### Method 1. Using a params.json file \*\*Recommended Method\*\*
+<a id="step-1-create-a-params-json-file"></a>
 #### Step 1) Create the params.json file
 First the json file has to be created. There are 2 ways to do this:
 
