@@ -186,7 +186,7 @@ This pipeline can be run through a Slurm submission script, or on the command li
 First the json file has to be created. There are 2 ways to do this:
 
 - **Using the Launch Pipeline Tool** \*\*Recommended\*\*
-  - Use the nf-core/rnaseq [Launch Pipeline](https://oldsite.nf-co.re/launch?id=1738855282_80f20842aa6f) tool to enter in all your parameters and download a params.json file to use in your project.
+  - Use the nf-core/rnaseq [Launch Pipeline](https://nf-co.re/rnaseq/3.18.0/parameters/) tool to enter in all your parameters and download a params.json file to use in your project.
   - \***Note: Recommend leaving the `-name` parameter blank as it will require you to change this every time you need to resume the pipeline due to a failure.**
 
 - **Manual Method**
