@@ -270,13 +270,16 @@ nextflow run nf-core/rnaseq -r 3.18.0 --input samplesheet.csv --outdir ./output 
 
 ### Existing Reference Genome Usage
 
-- **Point Nextflow to existing indexes:** If your reference index has already been compiled, then use the appropriate options to direct Nextflow to these pre-generated indecies. Example:
+- **Point Nextflow to existing indexes:** If your reference index has already been compiled, then use the appropriate options to direct Nextflow to these pre-generated index files **in addition** to the GTF and Fasta files. If the GTF and fastq files are from GENCODE, this flag also needs to be specified. **Note: the indexes must have been generated from the provided GTF and fasta file, you cannot mix and match.**
+
+Example:
 
 ```
 GTF_FILE=/path/to/gtf
+GEN_FA=/path/to/FASTA/genome
 STAR_IND=/path/to/prebuilt/index/star/
 SALMON_IND=/path/to/prebuilt/index/salmon/
-nextflow run nf-core/rnaseq -r 3.18.0 --input samplesheet.csv --outdir ./output --gtf $GTF_FILE --star_index $STAR_IND --salmon_index $SALMON_IND --profile singularity
+nextflow run nf-core/rnaseq -r 3.18.0 --input samplesheet.csv --outdir ./output --fasta $GEN_FA --gtf $GTF_FILE --star_index $STAR_IND --salmon_index $SALMON_IND --profile singularity --gencode
 ```
 
 ### Genomes that have already been compiled
