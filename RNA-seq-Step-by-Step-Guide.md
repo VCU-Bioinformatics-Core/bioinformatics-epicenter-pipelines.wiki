@@ -194,12 +194,15 @@ First the json file has to be created. There are 2 ways to do this:
 
 - **Using the Launch Pipeline Tool** \*\*Recommended\*\*
   - Use the nf-core/rnaseq [Launch Pipeline](https://nf-co.re/rnaseq/3.18.0/parameters/) tool to enter in all your parameters and download a params.json file to use in your project.
-    - Click the **Launch** button then fill out the suggested information below:
-    - profile: singularity
-    - **Recommended** Resume = TRUE
-    - input is the location of your samplesheet.csv
-    - Click "Launch" and download the nf-params.json file
-  - \***Note: Recommend leaving the `-name` parameter blank as it will require you to change this every time you need to resume the pipeline due to a failure.**
+  - Click the green **Launch version x.xx.xx** button then fill out all applicable fields for your analysis.
+  - \**Recommendations and Clarifications:**
+      - `name`: recommend leaving blank. Including a value will require you to change this every time you need to resume the pipeline.
+      - `profile`: set to "singularity"
+      - `resume`: set to TRUE
+      - `input`: the location of your samplesheet.csv
+      - `work-dir`: the directory where all the temporary files will be stored.  Should be cleaned out after each run to conserve space.
+      - `output`: the path to the directory where all the final results and output files will be stored.
+  - When finished, click "Launch" and download the nf-params.json file
 
 - **Manual Method**
   - Review the required and available parameters on the nf-core/rnaseq [parameters page](https://nf-co.re/rnaseq/3.18.0/parameters/).
