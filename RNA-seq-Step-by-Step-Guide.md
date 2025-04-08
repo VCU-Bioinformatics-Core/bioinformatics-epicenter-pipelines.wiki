@@ -29,7 +29,7 @@ This document provides a standardized procedure for setting up and running the `
 `BISR Template Repo` [VCU-Bioinformatics-Core/nf-core-rnaseq](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq)
 
 ## Preparing Your Environment
-- Install `nextflow v24.10.2.5932` (or later) (temporary step, see Note 2): 
+- Install `nextflow v24.10.3` (or later) (temporary step, see Note 2): 
   - Install in your home directory using the instructions listed [here](https://www.nextflow.io/docs/latest/install.html#requirements)
   - *Note 1:* nextflow requires Bash 3.2 (or later) and Java 17 (or later, up to 23), which are already installed on Apollo.
   - *Note 2:* Once nextflow is installed system-wide on the cluster this will not be necessary.
@@ -194,6 +194,11 @@ First the json file has to be created. There are 2 ways to do this:
 
 - **Using the Launch Pipeline Tool** \*\*Recommended\*\*
   - Use the nf-core/rnaseq [Launch Pipeline](https://nf-co.re/rnaseq/3.18.0/parameters/) tool to enter in all your parameters and download a params.json file to use in your project.
+    - Click the **Launch** button then fill out the suggested information below:
+    - profile: singularity
+    - **Recommended** Resume = TRUE
+    - input is the location of your samplesheet.csv
+    - Click "Launch" and download the nf-params.json file
   - \***Note: Recommend leaving the `-name` parameter blank as it will require you to change this every time you need to resume the pipeline due to a failure.**
 
 - **Manual Method**
@@ -203,7 +208,7 @@ First the json file has to be created. There are 2 ways to do this:
 #### Step 2) Run the NextFlow command in tmux
 The Nextflow command that uses the params.json file is listed below, however, we this is saved in the command_use-params.sh script in the template repo, so you just have to source that script to run.
 
-```nextflow run nf-core/rnaseq -r 3.17.0 -profile singularity -resume -params-file nf-params.json```
+```nextflow run nf-core/rnaseq -r 3.18.0 -profile singularity -resume -params-file nf-params.json```
 
 - **Running the pipeline interactively in `tmux`**
   - To facilitate interactivity, we will utilize tmux in the following steps. This is optional and may be skipped for subsequent runs.
