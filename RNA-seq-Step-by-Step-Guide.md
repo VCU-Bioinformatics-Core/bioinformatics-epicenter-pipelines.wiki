@@ -5,12 +5,11 @@
   - [Introduction](#introduction)
     - [Pipeline Source and Version](#pipeline-source-and-version)
   - [Preparing Your Environment](#preparing-your-environment)
-  - [Using the GitHub Template Repository](#using-the-github-template-repository)
+  - [Project Directory Setup](#project-directory-setup)
   - [Preparing Your Data](#preparing-your-data)
-    - [Setup Your Project Directory](#setup-your-project-directory)
-      - [Step 1) Make raw data available in the nextflow project directory](#step-1-make-raw-data-available-in-the-nextflow-project-directory)
-      - [Step 2) Create a config file](#step-2-create-a-config-file)
-      - [Step 3) Create and Edit the sample sheet](#step-3-create-and-edit-the-sample-sheet)
+    - [Step 1) Make raw data available in the nextflow project directory](#step-1-make-raw-data-available-in-the-nextflow-project-directory)
+    - [Step 2) Create a config file](#step-2-create-a-config-file)
+    - [Step 3) Create and Edit the sample sheet](#step-3-create-and-edit-the-sample-sheet)
   - [Running the Pipeline](#running-the-pipeline)
     - [Method 1. Using a params.json file \*\*Recommended Method\*\*](#method-1-using-a-params-json-file-recommended-method)
       - [Step 1) Create the params.json file](#step-1-create-the-params-json-file)
@@ -41,52 +40,60 @@ module load singularity/4.0.1
 ```
 <!--module load nextflow/24.10.2.5932 # (when installed on Apollo)-->
 
-## Using the GitHub Template Repository
-BISR has a template GitHub repository you can utilize to set up your project directory, or you can follow the instructions below to set up manually without GitHub. To use the GutHub template do the following:
+## Project Directory Setup
+To get your project started, follow one of the methods below to set up your Nextflow working directory.
+
+### Using the GitHub Template Repository
+BISR has a template GitHub repository you can utilize to set up your project directory, or you can follow the instructions below to set up manually without GitHub. To use the GitHub template do the following:
 
 - Navigate to the BIST GitHub organization [VCU-Bioinformatics-Core](https://github.com/VCU-Bioinformatics-Core)
 - Create a new GitHub repository for your project, and select the BISR template project from the template drop-down menu ([VCU-Bioinformatics-Core/nf-core-rnaseq](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq))
-- Give your new project a different name and clone it. Then update as needed.
+- Give your new project a different name and clone the repository you just created to Apollo.  This will be your top level project directory.
+- Follow the instructions in "Prepare Your Data" section to update the repository for your project.
 
-##  Preparing Your Data
+### Manual Project Directory Setup
+Create a top level Nextflow directory for your project with a unique name. All input and output files will be be stored here.
 
-### Setup Your Project Directory
-<!--Create a top level nextflow directory for your project with a unique name. All input and output files will be be stored here.-->
-Clone the GitHub repository you just created to Apollo.  This will be your top level project directory.
-
-Each nextflow project directory must contain the following elements before executing: 
+Each Nextflow project directory must contain the following elements before executing: 
  - **raw_data/** - a subdirectory with symlinks to all original raw fastq files that will be processed
- - **nextflow.config** - a configuration file for nextflow (For details check out the [Create a config file](#2-create-a-config-file) section)
- - **samplesheet.csv** - a sample sheet listing all the samples and their corresponding fastq files (For details check out the [Create a sample sheet](#3-create-a-sample-sheet) section)
+ - **nextflow.config** - a configuration file for Nextflow (For details check out the [Create a config file](#step-2-create-a-config-file) section)
+ - **samplesheet.csv** - a sample sheet listing all the samples and their corresponding fastq files (For details check out the [Create a sample sheet](#step-3-create-and-edit-the-sample-sheet) section)
 
 Optional elements:
  - **nf-params.json** - a parameter specification file that can be used instead of including them in the Nextflow run command.
  - **command.sh** - a bash or slurm script that contains the Nextflow run command, and parameters if no params.yaml file is specified.
 
-#### Step 1) Make raw data available in the nextflow project directory
+
+##  Preparing Your Data
+
+### Step 1) Make raw data available in the nextflow project directory
 
 To improve data processing and simplify paths within our sample sheets we symlink our fastq data to the `./raw_data/` directory. *Important: using symlinks avoids duplicating files and conserves storage.*
 
-Here are a few commands you might find helpful during this step:
+For a brief tutorial on using and creating Symbolic Links in Linux review this [Wiki How Tutorial](https://www.wikihow.com/Linux-How-to-Symlink).
+
+Some example commands are below, but these may not work for every circumstance:
 
 ```
 # Create a symlink for a single file
 ln -sf /path/to/file ./raw_data/
 
-# Create symlinks from an entire directory (note: directory must not be nested)
-cp -s /path/to/dir/* ./raw_data/
-
+# Create symlinks for all files in a directory using a wildcard (note: directory must not be nested)
+ln -s /path/to/dir/* ./raw_data/
+```
+<!--
 # Create symlinks for fastq files spread-out within a nested directory
 # nextflow requires files to be within a single level directory, to accomplish
 # this you can use the find command below. Note: This assumes that only fastq
 # files are located within /path/to/dir/:
 find /path/to/dir/ -type f (-mindepth n) -exec ln -s {} ./raw_data/ \;
-```
+-->
 
-#### Step 2) Create a config file
+
+### Step 2) Create a config file
 \*\* **If you cloned the GitHub repo this will already be created and you can skip to Step 3.** \*\*
 
-The config file informs nextflow to implement singularity containers, mount the input directory to singularity, and execute everything through Slurm. By default, the outputs will be under the directory specified by nextflow. 
+The config file informs Nextflow to implement singularity containers, mount the input directory to singularity, and execute everything through Slurm. By default, the outputs will be under the directory specified by Nextflow. 
 
 Create a new file named `nextflow.config` in the top-level project directory that has the following content:
 
@@ -100,7 +107,7 @@ Alternatively, you can download from our repository [HERE](https://github.com/VC
 
 **Troubleshooting:** If you have trouble with singularity containers, try specifying the input directory with the `--bind` or `-B` flag. For more information please visit [here](https://docs.sylabs.io/guides/3.0/user-guide/bind_paths_and_mounts.html).
 
-#### Step 3) Create and edit the sample sheet
+### Step 3) Create and edit the sample sheet
 \*\* **If you cloned the GitHub repo you will have an example sample sheet you can edit.** \*\*
 
 To run this pipeline Nextflow requires a sample sheet. For each BISR project we recommend using the generic name `samplesheet.csv`, however, you can choose a different name and edit the run command accordingly. The sample sheet must be formatted to meet the nf-core team [requirements](https://nf-co.re/rnaseq/3.17.0/docs/usage/#full-samplesheet). We also listed the minimum requirements below with examples using both **paired-end** and **single-end** data:
