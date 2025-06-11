@@ -7,7 +7,7 @@
 [Collaborating with Us](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Collaborating-with-Us)<br>
 [Preparing a Samplesheet](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Preparing-a-Samplesheet)<br>
 [Overview of the RNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-RNA%E2%80%90seq-Pipeline)<br>
-[Overview of the scRNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-scRNA%E2%80%90seq-Pipeline)
+[Overview of the scRNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-scRNA%E2%80%90seq-Pipeline)<br>
 [Common Downstream Analyses](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Common-Downstream-Analyses)<br>
 [Specialized/Custom Work](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Specialized-Custom-Work)<br>
 <!--[Overview of the Peak Calling Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-Peak-Calling-Pipeline)-->
