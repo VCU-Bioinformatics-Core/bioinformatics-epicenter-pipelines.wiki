@@ -25,7 +25,7 @@
 This document provides a standardized procedure for setting up and running the `nf-core/rnaseq` on the `apollo.hprc.vcu.edu server`.
 
 ### Pipeline Source and Version
-`nf-core/rnaseq` (Latest stable release)<br>
+`nf-core/rnaseq` ([Latest stable release](https://nf-co.re/rnaseq))<br>
 `BISR Template Repo` [VCU-Bioinformatics-Core/nf-core-rnaseq](https://github.com/VCU-Bioinformatics-Core/nf-core-rnaseq)
 
 ## Preparing Your Environment
