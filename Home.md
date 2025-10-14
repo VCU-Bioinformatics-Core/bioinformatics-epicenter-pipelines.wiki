@@ -19,6 +19,7 @@ To generate consistent and quick results we have setup several community develop
 - [The Bioinformatics Rundown](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/The-Bioinformatics-Rundown) - Introduction of bioinformatics resources used by the BISR
 - [Technical & nextflow Overview](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Technical-&-nextflow-Overview) - Description of nextflow and its use within the VCU servers
 - [RNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/RNA-seq-Step-by-Step-Guide) - Detailed usage guide for RNA-seq data
+- [ATAC-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/ATAC-seq-Step-by-Step-Guide) - Detailed usage guide for ATAC-seq data
 - [Developing a New Core Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Developing-a-New-Core-Pipeline) - Explaining the process of introducing new pipeline into the BISR workflow
 - [Pushing Custom Code to Github For Publications](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Pushing-Custom-Code-to-Github-for-Publications) - Explaining how to upload publication ready code
 <!--- [Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide) - Detailed usage guide for data that requires peak analysis (i.e. ChIP-seq, ATAC-seq, etc)-->
