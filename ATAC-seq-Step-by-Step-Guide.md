@@ -9,17 +9,17 @@
 - [Preparing Your Data](#preparing-your-data)
   - [Step 1) Make raw data available in the nextflow project directory](#step-1-make-raw-data-available-in-the-nextflow-project-directory)
   - [Step 2) Create a config file](#step-2-create-a-config-file)
-  - [Step 3) Create and Edit the sample sheet](#step-3-create-and-edit-the-sample-sheet)
+  - [Step 3) Create and edit the sample sheet](#step-3-create-and-edit-the-sample-sheet)
 - [Running the Pipeline](#running-the-pipeline)
-  - [Method 1. Using a params.json file **Recommended Method**](#method-1-using-a-params-json-file-recommended-method)
-    - [Step 1) Create the params.json file](#step-1-create-the-params-json-file)
+  - [Method 1. Using a params.json file (**recommended**)](#method-1-using-a-paramsjson-file-recommended)
+    - [Step 1) Create the params.json file](#step-1-create-the-paramsjson-file)
     - [Step 2) Run the NextFlow command in tmux](#step-2-run-the-nextflow-command-in-tmux)
   - [Method 2. Including parameters on the command line](#method-2-including-parameters-on-the-command-line)
-- [Appendix of Helpful Information](#appendix-of-helpful-information)
+- [Appendix](#appendix)
   - [Reference Genome Index Generation](#reference-genome-index-generation)
   - [Existing Reference Genome Usage](#existing-reference-genome-usage)
   - [Genomes that have already been compiled](#genomes-that-have-already-been-compiled)
-- [Important Notes & FAQs](#important-notes-&-faqs)
+- [Important Notes & FAQs](#important-notes--faqs)
 
 ## Introduction
 
@@ -151,7 +151,7 @@ done
 
 You can run the pipeline via a Slurm submission script or on the command line using a tmux session.
 
-### Method 1. Using a params.json file Recommended Method
+### Method 1. Using a params.json file Recommended
 #### Step 1) Create the params.json file
 
 - **Using the Launch Pipeline Tool (Recommended)**
@@ -210,7 +210,7 @@ nextflow run nf-core/atacseq -r 2.1.2 \
   --profile singularity
 ```
 
-## Appendix of Helpful Information
+## Appendix
 ### Reference Genome Index Generation
 Generate BWA index once, then reuse for future runs:
 
