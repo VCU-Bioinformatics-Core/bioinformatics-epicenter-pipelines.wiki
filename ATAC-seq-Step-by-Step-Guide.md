@@ -33,13 +33,9 @@ This document provides a standardized procedure for setting up and running the `
 ## Preparing Your Environment
 
 - Install `nextflow v24.10.3` (or later) (temporary step, see Note 2):
-
     - Install in your home directory using the instructions listed [here](https://www.nextflow.io/docs/latest/install.html#requirements)
-
     - *Note 1:* nextflow requires Bash 3.2 (or later) and Java 17 (or later, up to 23), which are already installed on Apollo.
-
     - *Note 2:* Once nextflow is installed system-wide on the cluster this will not be necessary.
-
 - The following modules must be loaded if you are running nf-core from the command line. Otherwise, these commands can be loaded in the bash or slurm script:
 
 ```bash
@@ -53,15 +49,13 @@ To get your project started, follow one of the methods below to set up your Next
 
 ### Using the GitHub Template Repository
 
-BISR has a template GitHub repository you can utilize to set up your project directory, or you can follow the instructions below to set up manually without GitHub.
+BISR has a template GitHub repository you can utilize to set up your project directory, or you can follow the instructions below to set up manually without GitHub. 
 
 - Navigate to the BIST GitHub organization [VCU-Bioinformatics-Core](https://github.com/VCU-Bioinformatics-Core)
 - Create a new GitHub repository for your project, and select the BISR template project from the template drop-down menu ([VCU-Bioinformatics-Core/nf-core-atacseq](https://github.com/VCU-Bioinformatics-Core/nf-core-atacseq)
 )
-- Give your new project a different name and clone the repository you just created to Apollo.
-
-This will be your top-level project directory.
-Follow the instructions in "Preparing Your Data" section to update the repository for your project.
+- Give your new project a different name and clone the repository you just created to Apollo. This will be your top-level project directory. 
+- Follow the instructions in "Preparing Your Data" section to update the repository for your project.
 
 ### Manual Project Directory Setup
 
@@ -76,8 +70,8 @@ Each Nextflow project directory must contain the following elements before execu
 )
 
 Optional elements:
-- nf-params.json — a parameter specification file that can be used instead of including them in the Nextflow run command.
-- command.sh — a bash or slurm script that contains the Nextflow run command, and parameters if no params.json file is specified.
+- **nf-params.json** — a parameter specification file that can be used instead of including them in the Nextflow run command.
+- **command.sh** — a bash or slurm script that contains the Nextflow run command, and parameters if no params.json file is specified.
 
 
 ## Preparing Your Data
