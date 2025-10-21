@@ -11,15 +11,15 @@
     - [Step 2) Create a config file](#step-2-create-a-config-file)
     - [Step 3) Create and Edit the sample sheet](#step-3-create-and-edit-the-sample-sheet)
   - [Running the Pipeline](#running-the-pipeline)
-    - [Method 1. Using a params.json file \*\*Recommended Method\*\*](#method-1-using-a-params-json-file-recommended-method)
-      - [Step 1) Create the params.json file](#step-1-create-the-params-json-file)
+    - [Method 1. Using a params.json file \*\*Recommended Method\*\*](#method-1-using-a-paramsjson-file-recommended-method)
+      - [Step 1) Create the params.json file](#step-1-create-the-paramsjson-file)
       - [Step 2) Run the NextFlow command in tmux](#step-2-run-the-nextflow-command-in-tmux)
     - [Method 2. Including parameters on the command line](#method-2-including-parameters-on-the-command-line)
   - [Appendix of Helpful Information](#appendix-of-helpful-information)
     - [Reference Genome Index Generation](#reference-genome-index-generation)
     - [Existing Reference Genome Usage](#existing-reference-genome-usage)
     - [Genomes that have already been compiled](#genomes-that-have-already-been-compiled)
-  - [Important Notes & FAQs](#important-notes-&-faqs)
+  - [Important Notes & FAQs](#important-notes--faqs)
 
 ## Introduction
 This document provides a standardized procedure for setting up and running the `nf-core/rnaseq` on the `apollo.hprc.vcu.edu server`.
@@ -287,9 +287,6 @@ nextflow run nf-core/rnaseq -r 3.18.0 --input samplesheet.csv --outdir ./output 
  - Mouse (GRCm39)
    - Stored at: `/lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index`
    - Requires the use of the `--gencode` flag as this uses a gencode GTF file
-
-
-
 
 ## Important Notes & FAQs
  - **Attention: Please make sure to set reference paths to your specific organism**
