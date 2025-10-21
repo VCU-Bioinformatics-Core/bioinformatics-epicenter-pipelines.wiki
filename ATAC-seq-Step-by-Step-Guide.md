@@ -3,7 +3,7 @@
 ## Table of Contents
 
 - [Introduction](#introduction)
-- [Pipeline Source and Version](#pipeline-source-and-version)
+  - [Pipeline Source and Version](#pipeline-source-and-version)
 - [Preparing Your Environment](#preparing-your-environment)
 - [Project Directory Setup](#project-directory-setup)
 - [Preparing Your Data](#preparing-your-data)
@@ -21,8 +21,6 @@
   - [Genomes that have already been compiled](#genomes-that-have-already-been-compiled)
 - [Important Notes & FAQs](#important-notes-&-faqs)
 
----
-
 ## Introduction
 
 This document provides a standardized procedure for setting up and running the `nf-core/atacseq` pipeline on the `apollo.hprc.vcu.edu` server.
@@ -31,8 +29,6 @@ This document provides a standardized procedure for setting up and running the `
 
 `nf-core/atacseq` ([Latest stable release](https://nf-co.re/atacseq/2.1.2))  
 `BISR Template Repo` [VCU-Bioinformatics-Core/nf-core-atacseq](https://github.com/VCU-Bioinformatics-Core/nf-core-atacseq)
-
----
 
 ## Preparing Your Environment
 
@@ -55,7 +51,7 @@ module load singularity/4.0.1
 
 To get your project started, follow one of the methods below to set up your Nextflow working directory.
 
-## Using the GitHub Template Repository
+### Using the GitHub Template Repository
 
 BISR has a template GitHub repository you can utilize to set up your project directory, or you can follow the instructions below to set up manually without GitHub.
 
@@ -67,7 +63,7 @@ BISR has a template GitHub repository you can utilize to set up your project dir
 This will be your top-level project directory.
 Follow the instructions in "Preparing Your Data" section to update the repository for your project.
 
-## Manual Project Directory Setup
+### Manual Project Directory Setup
 
 Create a top-level Nextflow directory for your project with a unique name. All input and output files will be stored here.
 
@@ -214,8 +210,8 @@ nextflow run nf-core/atacseq -r 2.1.2 \
   --profile singularity
 ```
 
-### Appendix of Helpful Information
-#### Reference Genome Index Generation
+## Appendix of Helpful Information
+### Reference Genome Index Generation
 Generate BWA index once, then reuse for future runs:
 
 ```bash
@@ -233,7 +229,7 @@ Move the index to a central reference directory for future use:
 /lustre/home/mccbnfolab/ref_genomes/nextflow/
 ```
 
-#### Existing Reference Genome Usage
+### Existing Reference Genome Usage
 Point Nextflow to existing BWA or Bowtie2 indexes:
 
 ```bash
@@ -246,12 +242,12 @@ nextflow run nf-core/atacseq -r 2.1.2 \
   --profile singularity
 ```
 
-#### Genomes that have already been compiled
+### Genomes that have already been compiled
 - Human (pending)
 - Mouse (GRCm39)
   - Stored at: `/lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index`
 
-#### Important Notes & FAQs
+## Important Notes & FAQs
 
 - Always set reference paths specific to your organism.
 - If a job is prematurely terminated:
