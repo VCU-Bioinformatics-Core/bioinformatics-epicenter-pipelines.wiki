@@ -23,7 +23,7 @@
 
 ## Introduction
 
-This document provides a standardized procedure for setting up and running the `nf-core/atacseq` pipeline on the `apollo.hprc.vcu.edu` server.
+This document provides a standardized procedure for setting up and running the `nf-core/atacseq` pipeline on the `cardinal.som.vcu.edu` server.
 
 ### Pipeline Source and Version
 
@@ -31,29 +31,23 @@ This document provides a standardized procedure for setting up and running the `
 `BISR Template Repo` [VCU-Bioinformatics-Core/nf-core-atacseq](https://github.com/VCU-Bioinformatics-Core/nf-core-atacseq)
 
 ## Preparing Your Environment
-
-- Install `nextflow v24.10.3` (or later) (temporary step, see Note 2):
-    - Install in your home directory using the instructions listed [here](https://www.nextflow.io/docs/latest/install.html#requirements)
-    - *Note 1:* nextflow requires Bash 3.2 (or later) and Java 17 (or later, up to 23), which are already installed on Apollo.
-    - *Note 2:* Once nextflow is installed system-wide on the cluster this will not be necessary.
 - The following modules must be loaded if you are running nf-core from the command line. Otherwise, these commands can be loaded in the bash or slurm script:
 
 ```bash
-module load java/17.0.2
-module load singularity/4.0.1
+spack load singularity
+spack load nextflow@25.04.0
+spack load openjdk@17.0.11_9
+spack load miniforge3@24.3.0-0
 ```
 
 ## Project Directory Setup
-
 To get your project started, follow one of the methods below to set up your Nextflow working directory.
 
 ### Using the GitHub Template Repository
-
 BISR has a template GitHub repository you can utilize to set up your project directory, or you can follow the instructions below to set up manually without GitHub. 
 
-- Navigate to the BIST GitHub organization [VCU-Bioinformatics-Core](https://github.com/VCU-Bioinformatics-Core)
-- Create a new GitHub repository for your project, and select the BISR template project from the template drop-down menu ([VCU-Bioinformatics-Core/nf-core-atacseq](https://github.com/VCU-Bioinformatics-Core/nf-core-atacseq)
-)
+- Navigate to the BISR GitHub organization [VCU-Bioinformatics-Core](https://github.com/VCU-Bioinformatics-Core)
+- Create a new GitHub repository for your project, and select the BISR template project from the template drop-down menu ([VCU-Bioinformatics-Core/nf-core-atacseq](https://github.com/VCU-Bioinformatics-Core/nf-core-atacseq))
 - Give your new project a different name and clone the repository you just created to Apollo. This will be your top-level project directory. 
 - Follow the instructions in "Preparing Your Data" section to update the repository for your project.
 
