@@ -11,8 +11,8 @@
   - [Step 2) Create a config file](#step-2-create-a-config-file)
   - [Step 3) Create and edit the sample sheet](#step-3-create-and-edit-the-sample-sheet)
 - [Running the Pipeline](#running-the-pipeline)
-  - [Method 1. Using a params.json file (**recommended**)](#method-1-using-a-paramsjson-file-recommended)
-    - [Step 1) Create the params.json file](#step-1-create-the-paramsjson-file)
+  - [Method 1. Using a params.yaml file (**recommended**)](#method-1-using-a-paramsjson-file-recommended)
+    - [Step 1) Create the params.yaml file](#step-1-create-the-paramsyaml-file)
     - [Step 2) Run the NextFlow command in tmux](#step-2-run-the-nextflow-command-in-tmux)
   - [Method 2. Including parameters on the command line](#method-2-including-parameters-on-the-command-line)
 - [Appendix](#appendix)
@@ -64,8 +64,8 @@ Each Nextflow project directory must contain the following elements before execu
 )
 
 Optional elements:
-- **nf-params.json** — a parameter specification file that can be used instead of including them in the Nextflow run command.
-- **command.sh** — a bash or slurm script that contains the Nextflow run command, and parameters if no params.json file is specified.
+- **nf-params.yaml** — a parameter specification file that can be used instead of including them in the Nextflow run command.
+- **command.sh** — a bash or slurm script that contains the Nextflow run command, and parameters if no params.yaml file is specified.
 
 
 ## Preparing Your Data
@@ -139,28 +139,29 @@ done
 
 You can run the pipeline via a Slurm submission script or on the command line using a tmux session.
 
-### Method 1. Using a params.json file Recommended
-#### Step 1) Create the params.json file
+### Method 1. Using a params.yaml file Recommended
+#### Step 1) Create the params.yaml file
 
 - **Using the Launch Pipeline Tool (Recommended)**
 Use the nf-core/atacseq Launch Pipeline Tool
- to download nf-params.json with your parameters.
+ to download params.yaml with your parameters.
 
 - **Manual Method**
-Example nf-params.json:
-{
-  "input": "samplesheet.csv",
-  "fasta": "/path/to/genome.fa",
-  "bwa_index": "/path/to/bwa/index/",
-  "macs2_genome_size": "2.7e9",
-  "outdir": "./results",
-  "email": "you@vcu.edu",
-  "save_reference": true
-}
+Example params.yaml:
+```
+input: './samplesheet.csv'
+outdir: './results/'
+fasta: '/global/projects/mccbnfolab/refGenomes/mouse/refdata-cellranger-mm10-3.0.0/fasta/genome.fa'
+gtf: '/global/projects/mccbnfolab/refGenomes/mouse/refdata-cellranger-mm10-3.0.0/genes/genes.gtf'
+save_reference: true
+aligner: 'chromap'
+keep_dups: true
+read_length: 150
+```
 
 #### Step 2) Run the NextFlow command in tmux
 ```
-nextflow run nf-core/atacseq -r 2.1.2 -profile singularity -resume -params-file nf-params.json
+nextflow run nf-core/atacseq -profile singularity -resume -params-file nf-params.yaml
 ```
 
 **Tmux commands:**
@@ -179,7 +180,7 @@ Example of generating a reference genome index:
 
 ```bash
 GEN_FA=/path/to/genome.fa
-nextflow run nf-core/atacseq -r 2.1.2 \
+nextflow run nf-core/atacseq \
   --input samplesheet.csv \
   --fasta $GEN_FA \
   --save_reference \
@@ -191,7 +192,7 @@ Example of using existing reference genome:
 ```bash
 GEN_FA=/path/to/genome.fa
 BWA_IND=/path/to/bwa/index/
-nextflow run nf-core/atacseq -r 2.1.2 \
+nextflow run nf-core/atacseq \
   --input samplesheet.csv \
   --fasta $GEN_FA \
   --bwa_index $BWA_IND \
@@ -204,17 +205,17 @@ Generate BWA index once, then reuse for future runs:
 
 ```bash
 GEN_FA=/path/to/genome.fa
-nextflow run nf-core/atacseq -r 2.1.2 \
+nextflow run nf-core/atacseq \
   --input samplesheet.csv \
   --fasta $GEN_FA \
   --save_reference \
   -profile singularity
 ```
 
-Move the index to a central reference directory for future use:
+Move the index to a central reference directory on cardinal for future use:
 
 ```
-/lustre/home/mccbnfolab/ref_genomes/nextflow/
+/global/projects/mccbnfolab/refGenomes/
 ```
 
 ### Existing Reference Genome Usage
@@ -223,7 +224,7 @@ Point Nextflow to existing BWA or Bowtie2 indexes:
 ```bash
 GEN_FA=/path/to/genome.fa
 BWA_IND=/path/to/bwa/index/
-nextflow run nf-core/atacseq -r 2.1.2 \
+nextflow run nf-core/atacseq \
   --input samplesheet.csv \
   --fasta $GEN_FA \
   --bwa_index $BWA_IND \
@@ -231,9 +232,8 @@ nextflow run nf-core/atacseq -r 2.1.2 \
 ```
 
 ### Genomes that have already been compiled
-- Human (pending)
-- Mouse (GRCm39)
-  - Stored at: `/lustre/home/mccbnfolab/ref_genomes/nextflow/mouse/GRCm39_index`
+- Human (GRCh38p14) on cardinal: `/global/projects/mccbnfolab/refGenomes/GRCh38p14_relase48`
+- Mouse (mm10) on cardinal: `/global/projects/mccbnfolab/refGenomes/mouse/refdata-cellranger-mm10-3.0.0`
 
 ## Important Notes & FAQs
 
@@ -242,54 +242,3 @@ nextflow run nf-core/atacseq -r 2.1.2 \
     - Store Nextflow commands in a bash script.
     - Use the -resume argument to continue from incomplete tasks.
 - ATAC-seq requires paired-end FASTQ files — single-end is not supported.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
