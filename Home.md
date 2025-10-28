@@ -22,8 +22,8 @@ To generate consistent and quick results we have setup several community develop
 - [ATAC-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/ATAC-seq-Step-by-Step-Guide) - Detailed usage guide for ATAC-seq data
 - [Developing a New Core Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Developing-a-New-Core-Pipeline) - Explaining the process of introducing new pipeline into the BISR workflow
 - [Pushing Custom Code to Github For Publications](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Pushing-Custom-Code-to-Github-for-Publications) - Explaining how to upload publication ready code
-<!--- [Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide) - Detailed usage guide for data that requires peak analysis (i.e. ChIP-seq, ATAC-seq, etc)-->
 - [scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq-Step-by-Step-Guide) - Detailed usage guide for scRNA-seq data
+<!--- [Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide) - Detailed usage guide for data that requires peak analysis (i.e. ChIP-seq, ATAC-seq, etc)-->
 
 ## Synopsis of the "For BISR Logistics" Section
 To generate consistent and quick results we have setup several community developed pipelines from [nextflow](https://www.nextflow.io/). In addition, we have implemented custom pipelines where required. This section includes step-by-step guides for all of these pipelines and contributes to the overall transparency of our code base. Briefly, the corresponding subsections include:
