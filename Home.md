@@ -11,7 +11,7 @@ As users of the BISR, we want you to understand what we can deliver and the requ
 - [Common Downstream Analyses](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Common-Downstream-Analyses) - Description of common downstream analyses we perform following our automated pipeline analyses
 - [Specialized/Custom Work](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Specialized-Custom-Work) - Explanation of specialized work that is currently outside of our automated pipelines/immediate expertise
 <!-- [Overview of the Peak Calling Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Overview) - High-level overview of our Peak Calling pipeline with a manuscript ready paragraph-->
-<!-- [Overview of the scRNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA‐seq-Overview) - High-level overview of our Peak Calling pipeline with a manuscript ready paragraph-->
+- [Overview of the scRNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA‐seq-Overview) - High-level overview of our Peak Calling pipeline with a manuscript ready paragraph
 
 
 ## Synopsis of the "For Bioinformatics Pipelines" Section
@@ -23,7 +23,7 @@ To generate consistent and quick results we have setup several community develop
 - [Developing a New Core Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Developing-a-New-Core-Pipeline) - Explaining the process of introducing new pipeline into the BISR workflow
 - [Pushing Custom Code to Github For Publications](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Pushing-Custom-Code-to-Github-for-Publications) - Explaining how to upload publication ready code
 <!--- [Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide) - Detailed usage guide for data that requires peak analysis (i.e. ChIP-seq, ATAC-seq, etc)-->
-[scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq-Step-by-Step-Guide) - Detailed usage guide for scRNA-seq data
+- [scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq-Step-by-Step-Guide) - Detailed usage guide for scRNA-seq data
 
 ## Synopsis of the "For BISR Logistics" Section
 To generate consistent and quick results we have setup several community developed pipelines from [nextflow](https://www.nextflow.io/). In addition, we have implemented custom pipelines where required. This section includes step-by-step guides for all of these pipelines and contributes to the overall transparency of our code base. Briefly, the corresponding subsections include:
