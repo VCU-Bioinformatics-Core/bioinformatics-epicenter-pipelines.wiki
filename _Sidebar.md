@@ -27,7 +27,7 @@
 **For BISR Logistics**<br>
 ---
 [Managing Projects and Time Tracking on Jira](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Managing-Projects-and-Time-Tracking-on-Jira)<br>
-[Deciding Between Using Athena or Apollo](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Deciding-Between-Using-Athena-or-Apollo)<br>
+[VCU Clusters and Environment Tips](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/VCU-Clusters-and-Environment-Tips)<br>
 [Understanding Key Storage Drives & Folders](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Understanding-Key-Storage-Drives-&-Folders)<br>
 
 **For BISR Planning**<br>
