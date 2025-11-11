@@ -8,8 +8,6 @@ Cardinal, Athena, and Apollo have important differences that influence when and 
 | Standard Recommendation | Analyze any data | Analyze any data | Analyze only human |
 | Computational Resources | Moderate | More | Less |
 
-For a comprehensive breakdown please visit [link](link)
-
 # Specifics of Cardinal
 Documentation link: TBD
 
