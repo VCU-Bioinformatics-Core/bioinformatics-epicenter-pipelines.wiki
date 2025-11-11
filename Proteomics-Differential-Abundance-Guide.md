@@ -1,5 +1,5 @@
 # Proteomics Core Analyses
-Process proteomics data to generate standard first-pass deliverables.
+Process proteomics data to generate standard first-pass deliverables.<br>
 Github repo: https://github.com/VCU-Bioinformatics-Core/proteomics_core_pipelines
 
 ## Differential abundance Analysis
