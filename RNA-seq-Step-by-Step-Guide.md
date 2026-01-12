@@ -211,7 +211,9 @@ First the json file has to be created. There are 2 ways to do this:
 #### Step 2) Run the NextFlow command in tmux
 The Nextflow command that uses the params.json file is listed below, however, we this is saved in the command_use-params.sh script in the template repo, so you just have to source that script to run.
 
-```nextflow run nf-core/rnaseq -r 3.18.0 -profile singularity -resume -params-file nf-params.json```
+```bash
+nextflow run nf-core/rnaseq -r 3.18.0 -profile singularity -resume -params-file nf-params.json
+```
 
 - **Running the pipeline interactively in `tmux`**
   - To facilitate interactivity, we will utilize tmux in the following steps. This is optional and may be skipped for subsequent runs.
