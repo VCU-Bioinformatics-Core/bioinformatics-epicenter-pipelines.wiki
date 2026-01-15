@@ -106,34 +106,35 @@ ATAC-seq requires a **samplesheet.csv** with the following minimum columns:
 
 Column | Description
 -- | --
-sample | Unique sample identifier
+sample | The sample identifier is the same when you have multiple biological replicates from the same experimental group, just increment the replicate identifier appropriately.
 fastq_1 | Path to R1 FASTQ
 fastq_2 | Path to R2 FASTQ
-single_end | TRUE or FALSE (ATAC-seq requires paired-end → FALSE)
-replicate | Optional replicate number
+replicate | Number. Biological replicates have unique numbers. Technical replicates (to be merged) will have the same numbers. The first replicate value for any given experimental group must be 1. If you don’t have replicates you can set the replicate value to 1 for all of your samples.
 control | Optional control sample for differential peak calling
+control_replicate | Optional control replicate for differential peak calling
 
-**Example:**
+**Example _without_ Control:**
 ```
-sample,fastq_1,fastq_2,single_end,replicate,control
-WT_REP1,./raw_data/WT_REP1_R1.fastq.gz,./raw_data/WT_REP1_R2.fastq.gz,FALSE,1,
-WT_REP2,./raw_data/WT_REP2_R1.fastq.gz,./raw_data/WT_REP2_R2.fastq.gz,FALSE,2,
-MUT_REP1,./raw_data/MUT_REP1_R1.fastq.gz,./raw_data/MUT_REP1_R2.fastq.gz,FALSE,1,WT_REP1
-MUT_REP2,./raw_data/MUT_REP2_R1.fastq.gz,./raw_data/MUT_REP2_R2.fastq.gz,FALSE,2,WT_REP2
+sample,fastq_1,fastq_2,replicate
+TREATMENT,AEG588A4_S4_L003_R1_001.fastq.gz,,1
+TREATMENT,AEG588A5_S5_L003_R1_001.fastq.gz,,2
+TREATMENT,AEG588A6_S6_L003_R1_001.fastq.gz,,3
+```
+
+**Example _with_ control:**
+```
+sample,fastq_1,fastq_2,replicate,control,control_replicate
+CONTROL,AEG588A1_S1_L002_R1_001.fastq.gz,AEG588A1_S1_L002_R2_001.fastq.gz,1,,
+CONTROL,AEG588A2_S2_L002_R1_001.fastq.gz,AEG588A2_S2_L002_R2_001.fastq.gz,2,,
+CONTROL,AEG588A3_S3_L002_R1_001.fastq.gz,AEG588A3_S3_L002_R2_001.fastq.gz,3,,
+TREATMENT,AEG588A4_S4_L003_R1_001.fastq.gz,,1,CONTROL,1
+TREATMENT,AEG588A5_S5_L003_R1_001.fastq.gz,,2,CONTROL,2
+TREATMENT,AEG588A6_S6_L003_R1_001.fastq.gz,,3,CONTROL,3
+TREATMENT,AEG588A6_S6_L004_R1_001.fastq.gz,,3,CONTROL,3
 ```
 
 **Automated Sample Sheet Generation**
-```SUFFIX_FWD=_R1.fastq.gz
-SUFFIX_REV=_R2.fastq.gz
-echo "sample,fastq_1,fastq_2,single_end,replicate,control" > samplesheet.csv
-
-for file in ./raw_data/*${SUFFIX_FWD}; do
-    sample_name=$(basename "$file" ${SUFFIX_FWD})
-    read1_file="$PWD/raw_data/${sample_name}${SUFFIX_FWD}"
-    read2_file="$PWD/raw_data/${sample_name}${SUFFIX_REV}"
-    echo "${sample_name},${read1_file},${read2_file},FALSE,1," >> samplesheet.csv
-done
-```
+NEEDS WORK.
 
 ## Running the Pipeline
 
@@ -151,12 +152,14 @@ Example params.yaml:
 ```
 input: './samplesheet.csv'
 outdir: './results/'
-fasta: '/global/projects/mccbnfolab/refGenomes/mouse/refdata-cellranger-mm10-3.0.0/fasta/genome.fa'
-gtf: '/global/projects/mccbnfolab/refGenomes/mouse/refdata-cellranger-mm10-3.0.0/genes/genes.gtf'
+fasta: '/global/projects/mccbnfolab/refGenomes/mouse/ucsc_mm10_assembly/fasta/mm10.fa'
+gtf: '/global/projects/mccbnfolab/refGenomes/mouse/ucsc_mm10_assembly/genes/mm10.ncbiRefSeq.gtf'
 save_reference: true
 aligner: 'chromap'
 keep_dups: true
-read_length: 150
+keep_mito: false
+mito_name: 'chrM'
+read_length: 75
 ```
 
 #### Step 2) Run the NextFlow command in tmux
@@ -233,7 +236,7 @@ nextflow run nf-core/atacseq \
 
 ### Genomes that have already been compiled
 - Human (GRCh38p14) on cardinal: `/global/projects/mccbnfolab/refGenomes/GRCh38p14_relase48`
-- Mouse (mm10) on cardinal: `/global/projects/mccbnfolab/refGenomes/mouse/refdata-cellranger-mm10-3.0.0`
+- Mouse (mm10) on cardinal: `/global/projects/mccbnfolab/refGenomes/mouse/ucsc_mm10_assembly/`
 
 ## Important Notes & FAQs
 
@@ -241,4 +244,5 @@ nextflow run nf-core/atacseq \
 - If a job is prematurely terminated:
     - Store Nextflow commands in a bash script.
     - Use the -resume argument to continue from incomplete tasks.
-- ATAC-seq requires paired-end FASTQ files — single-end is not supported.
+
+***
