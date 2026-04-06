@@ -10,7 +10,7 @@
 
 ## Introduction
 
-This document serves as a guide for setup and execution of the **nf-core/scrnaseq** pipeline on the `apollo.hprc.vcu.edu` server.
+This document serves as a guide for setup and execution of the **nf-core/scrnaseq** pipeline on the `apollo.hprc.vcu.edu` and `cardinal.som.vcu.edu` servers.
 
 **nf-core/scrnaseq** (Latest stable release is [Version 4.0.0](https://nf-co.re/scrnaseq/4.0.0/))
 
