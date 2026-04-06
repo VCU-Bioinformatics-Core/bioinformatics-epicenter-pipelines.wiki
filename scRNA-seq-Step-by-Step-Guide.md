@@ -26,9 +26,17 @@ This document serves as a guide for setup and execution of the **nf-core/scrnase
 ### Load Required Modules
 The following modules must be loaded if you are running nextflow pipeline from the command line. Alternatively, these commands can be added in the bash or slurm job script:
 
+for VCU HPRC:
 ```bash
 module load java/17.0.2
 module load singularity/4.0.1
+```
+
+for `cardinal.som.vcu.edu`
+```bash
+spack load nextflow@25.04.0
+spack load openjdk@17.0.11_9
+spack load miniforge3@24.3.0-0
 ```
 
 ## Project Directory Setup
