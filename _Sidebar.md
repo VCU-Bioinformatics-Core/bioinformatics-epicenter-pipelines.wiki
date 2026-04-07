@@ -10,7 +10,7 @@
 * [Overview of the scRNA-seq Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-scRNA%E2%80%90seq-Pipeline)<br>
 * [Common Downstream Analyses](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Common-Downstream-Analyses)<br>
 * [Specialized/Custom Work](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Specialized-Custom-Work)<br>
-* <!--[Overview of the Peak Calling Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-Peak-Calling-Pipeline)-->
+<!--[Overview of the Peak Calling Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Overview-of-the-Peak-Calling-Pipeline)-->
 
 **For Bioinformatics Pipelines & Publication Level Code**<br>
 ---
@@ -23,7 +23,7 @@
 * [scRNA-seq Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/scRNA-seq-Step-by-Step-Guide)<br>
 * [Developing a New Core Pipeline](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Developing-a-New-Core-Pipeline)<br>
 * [Pushing Custom Code to Github For Publications](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Pushing-Custom-Code-to-Github-for-Publications)
-* <!--[Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide)<br>-->
+<!--[Peak Calling Step-by-Step Guide](https://github.com/VCU-Bioinformatics-Core/bioinformatics-epicenter-pipelines/wiki/Peak-Calling-Step-by-Step-Guide)<br>-->
 
 **For BISR Logistics**<br>
 ---
